@@ -45,11 +45,13 @@ Para esta Sprint (e as próximas), seguiremos o fluxo "Branch per Feature":
 
 - Para: `sprint-1`
 
+- Coloca pelo menos um revisor (outro membro) para avaliar o que foi feito e possivelmente sugerir mudanças ou melhorias.
+
 Após todos os PRs serem mergeados na `sprint-1`, um membro abre o PR final para o repositório principal:
 
-De: fornari03/CAMAAR:sprint-1
+- De: fornari03/CAMAAR:sprint-1
 
-Para: EngSwCIC/CAMAAR:main
+- Para: EngSwCIC/CAMAAR:main
 
 **OBS**: Fizemos mais algumas padronizações para facilitar e melhorar o processo de desenvolvimento. Para mais informações, como nomenclatura de commits, template de pull request, entre outros, acesse o arquivo [CONTRIBUTING.md](https://github.com/fornari03/CAMAAR/blob/main/CONTRIBUTING.md).
 
