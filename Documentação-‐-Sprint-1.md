@@ -71,9 +71,59 @@ Após todos os PRs serem mergeados na `sprint-1`, um membro abre o PR final para
 
 Os pontos de esforço foram definidos por meio de votação entre todos os membros do grupo.
 
+## Quais funcionalidades serão desenvolvidas e suas regras de negócio
+
+### Gestão de dados do SIGAA
+
+#### O que é:
+Admin importa a carga inicial (Turmas, Alunos, etc.) via JSON e sincroniza atualizações futuras (nomes, e-mails) ou desativações.
+
+#### Regra de negócio:
+- Apenas Admins podem importar/atualizar dados.
+- Matrícula é o identificador único. Dados existentes são atualizados (não duplicados) para garantir idempotência.
+- Usuários ou turmas ausentes na fonte de dados são marcados como "desativados".
+- Falha na API (SIGAA indisponível) deve ser tratada sem alterar a base de dados.
+
+### Autenticação e Ativação de Contas
+
+#### O que é:
+Login para todos os usuários (Admin, Participante) e fluxo de ativação de conta (primeiro acesso) para usuários pré-cadastrados.
+
+#### Regra de negócio:
+- Login é feito por email OU matrícula.
+- Admins veem o menu "Gerenciamento"; Participantes não.
+- Usuários com status "pendente" (pré-cadastrados) não podem logar. Eles devem usar o fluxo de "Esqueci minha senha" para ativar a conta e definir sua senha.
+
+### Gestão de Avaliações (Admin)
+
+#### O que é:
+Admin cria Templates (modelos de perguntas) e usa-os para gerar Formulários reais, que são associados a turmas e datas de encerramento.
+
+#### Regra de negócio:
+- Templates devem ter um nome e ao menos uma pergunta.
+- Formulários devem ser associados a um Template, a pelo menos uma Turma, e ter uma data de encerramento.
+
+### Participação em Avaliações (Participante)
+
+#### O que é:
+Participante (aluno) responde aos formulários das turmas em que está matriculado.
+
+#### Regra de negócio:
+- Participantes só podem responder formulários de suas próprias turmas.
+- Não é permitido responder o mesmo formulário duas vezes.
+- Não é permitido responder formulários após a data de encerramento.
+- O dashboard deve diferenciar formulários "Pendentes" de "Respondidos".
+
+### Análise de Resultados (Admin)
+
+#### O que é:
+Admin exporta os resultados de um formulário como um arquivo CSV.
+
+#### Regra de negócio:
+- A exportação de relatório (CSV) só é permitida se o formulário tiver pelo menos uma resposta.
+
 # FALTA COLOCAR
-- Quais funcionalidades serão desenvolvidas? Quais serão as regras de
-negócio para cada funcionalidade?
+- talvez adicionar mais regras de negócio pra cada funcionalidade
 
 - Quem ficou responsável por cada funcionalidade?
 
