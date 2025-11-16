@@ -54,6 +54,20 @@ Para: EngSwCIC/CAMAAR:main
 **OBS**: Fizemos mais algumas padronizações para facilitar e melhorar o processo de desenvolvimento. Para mais informações, como nomenclatura de commits, template de pull request, entre outros, acesse o arquivo [CONTRIBUTING.md](https://github.com/fornari03/CAMAAR/blob/main/CONTRIBUTING.md).
 
 
+## Histórias de Usuário e BDDs
+
+| História (Issue)       | Pontos | Responsável pelas escritas dos BDDs | Regras de Negócio (Extraídas dos BDDs) |
+|------------------------|--------|--------------------------------------|-----------------------------------------|
+| Importar dados do SIGAA   | 3 | Guilherme | R1: Se a turma/usuário não existe, deve ser criado no banco. R2: Ao criar um novo usuário, seu status deve ser pendente. R3: Se a fonte de dados (SIGAA) falhar, nada deve ser criado. |
+| Atualizar base da dados com os dados do SIGAA | 3 | Guilherme | R1: Se o dado (ex: e-mail) mudou, deve ser atualizado. R2: Se usuário for matriculado em nova turma, criar relacionamento. R3: Usuários/turmas não devem ser duplicados. |
+| Cadastrar usuários do sistema | 5 | Guilherme | R1: Enviar e-mail de "Definição de Senha". R2: Usuário sem e-mail deve gerar erro. R3: Não enviar e-mail para usuários já ativos. |
+| Sistema de definição de senha | 3 | Guilherme | R1: Link válido leva à página de senha. R2: Senhas devem ser idênticas. R3: Status muda de pendente para ativo. |
+| Redefinição de senha | 2 | Guilherme | R1: Usuário ativo solicita link. R2: Link é enviado ao e-mail cadastrado. R3: Link leva ao sistema em página que permite cadastrar nova senha. |
+| **Total de Pontos**    | **16** |                                      |                                         |
+
+
+
+Os pontos de esforço foram definidos por meio de votação entre todos os membros do grupo.
 
 # FALTA COLOCAR
 - Quais funcionalidades serão desenvolvidas? Quais serão as regras de
