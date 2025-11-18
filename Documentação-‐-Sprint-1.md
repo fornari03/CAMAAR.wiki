@@ -68,9 +68,12 @@ Autenticação e Ativação de Contas (#104) | 8 | João Magno | R1: Login pode 
 Criar Template e Formulário de Avaliação (#102, #103) | 5 | João Magno | R1: Formulário deve ser associado a um Template existente. R2: Formulário deve ser associado a pelo menos uma Turma. R3: Formulário deve ter uma data de encerramento.
 Responder Formulário (#99) | 5 | João Magno | R1: Participante só pode responder formulários de turmas onde está matriculado. R2: Não é permitido responder o mesmo formulário duas vezes. R3: Não é permitido responder após a data de encerramento.
 Gerar Relatório (CSV) (#101) | 3 | João Magno | R1: A exportação de relatório (CSV) só é permitida se o formulário tiver pelo menos uma resposta.
-Restringir Gestão por Dept. (#106) | 5 | João Magno | R1: Admin (Coordenador) só deve ver/gerenciar turmas do seu próprio departamento. R2: Tentativa de acesso direto a turmas de outros departamentos deve ser bloqueada.
-Visualização, edição e deleção de templates (#112, #111) | 13 | Pedro Conti | R1: Usuário logado deve ver os templates que tem. R2: Usuário logado deve ser capaz de editar os templates e deletá-los se quiser.
-Visualizar formulários a serem preenchidos (docentes e discentes) e a resposta deles (#109, #113, #110) | 13 | Rodrigo Rafik | R1: Garantir que os formulários sejam diferentes para docente e discente. R2: Cada tipo de usuário (docente ou discente) só deve ser capaz de ver o tipo de formulário para seu tipo de usuário.
+Restringir Gestão por Dept. (#106) | 3 | João Magno | R1: Admin (Coordenador) só deve ver/gerenciar turmas do seu próprio departamento. R2: Tentativa de acesso direto a turmas de outros departamentos deve ser bloqueada.
+Visualização de templates (#111) | 2 | Pedro Conti | R1: Usuário logado deve ver os templates que tem. R2: Usuário logado deve ser capaz de editar os templates e deletá-los se quiser.
+Edição e deleção de templates (#112) | 5 | Pedro Conti | R1: Usuário logado deve conseguir editar os templates que tem. R2: Usuário logado deve ser capaz de editar (e de deletá-los se quiser).
+Visualizar formulários a serem preenchidos (#109) | 2 | Rodrigo Rafik | R1: Cada tipo de usuário deve ser capaz de ver formulários para serem preenchidos.
+Visualizar resposta dos formulários (#110) | 3 | Rodrigo Rafik | R1: Garantir que o administrador seja capaz de ver as respostas dos formulários.
+Distinção entre formulários de docentes e discentes (#113) | 3 | Rodrigo Rafik | R1: Garantir que os formulários sejam diferentes para docente e discente. R2: Cada tipo de usuário (docente ou discente) só deve ser capaz de ver o tipo de formulário para seu tipo de usuário.
 Total de Pontos | 52 |   |  
 
 
