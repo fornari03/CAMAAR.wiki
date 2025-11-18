@@ -97,7 +97,7 @@ Login para todos os usuários (Admin, Participante) e fluxo de ativação de con
 ### Gestão de Avaliações (Admin)
 
 #### O que é:
-Admin cria Templates (modelos de perguntas) e usa-os para gerar Formulários reais, que são associados a turmas e datas de encerramento.
+Admin cria Templates (modelos de formulários) e usa-os para gerar Formulários reais, que são associados a turmas e datas de encerramento.
 
 #### Regra de negócio:
 - Templates devem ter um nome e ao menos uma pergunta.
@@ -122,10 +122,14 @@ Admin exporta os resultados de um formulário como um arquivo CSV.
 #### Regra de negócio:
 - A exportação de relatório (CSV) só é permitida se o formulário tiver pelo menos uma resposta.
 
-# FALTA COLOCAR
-- talvez adicionar mais regras de negócio pra cada funcionalidade
+## Quem ficou responsável por cada funcionalidade?
+### Sprint 1a - cenários BDD
+- Guilherme Fornari - 221017023 : Issues 100, 108, 98, 107, 105;
+- João Magno - 232038077 : Issues 106, 101, 103, 99, 102, 104;
+- Pedro Conti - 221039245 : Issues 112, 111;
+- Rodrigo Rafik - 232009502 : Issues 109, 113, 110.
 
-- Quem ficou responsável por cada funcionalidade?
+# FALTA COLOCAR
 
 - Lembre-se de atribuir os pontos para as histórias de usuário para o cálculo da
 métrica velocity.
