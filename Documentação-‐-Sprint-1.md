@@ -59,21 +59,22 @@ Após todos os PRs serem mergeados na `sprint-1`, um membro abre o PR final para
 ## Histórias de Usuário e BDDs
 | História (Issue)       | Pontos | Responsável pelas escritas dos BDDs | Regras de Negócio (Extraídas dos BDDs) |
 |------------------------|--------|--------------------------------------|-----------------------------------------|
-Importar dados do SIGAA (#98) | 2 | Guilherme | R1: Se a turma/usuário não existe, deve ser criado no banco. R2: Ao criar um novo usuário, seu status deve ser "pendente". R3: Se a fonte de dados (SIGAA) falhar, nada deve ser criado.
-Atualizar base da dados com os dados do SIGAA (#108) | 3 | Guilherme | R1: Se o dado (ex: e-mail) mudou, deve ser atualizado. R2: Se usuário for matriculado em nova turma, criar relacionamento. R3: Usuários/turmas não devem ser duplicados (Idempotência).
-Cadastrar usuários do sistema (#100) | 5 | Guilherme | R1: Enviar e-mail de "Definição de Senha" ao criar usuário "pendente". R2: Usuário sem e-mail ou com e-mail inválido deve gerar erro. R3: Não enviar e-mail para usuários já "ativos".
-Sistema de definição de senha (#105) | 8 | Guilherme | R1: Link válido leva à página de senha. R2: Senhas devem ser idênticas. R3: Status do usuário muda de "pendente" para "ativo" após sucesso.
-| Redefinição de senha (#107) | 8 | Guilherme | R1: Usuário ativo solicita link. R2: Link é enviado ao e-mail cadastrado. R3: Link leva ao sistema em página que permite cadastrar nova senha. |
-Autenticação e Ativação de Contas (#104) | 8 | João Magno | R1: Login pode ser feito por email OU matrícula. R2: Usuário "pendente" não pode logar, devendo ser instruído a ativar a conta (via "Esqueci senha"). R3: Admin vê menu "Gerenciamento".
-Criar Template e Formulário de Avaliação (#102, #103) | 5 | João Magno | R1: Formulário deve ser associado a um Template existente. R2: Formulário deve ser associado a pelo menos uma Turma. R3: Formulário deve ter uma data de encerramento.
-Responder Formulário (#99) | 5 | João Magno | R1: Participante só pode responder formulários de turmas onde está matriculado. R2: Não é permitido responder o mesmo formulário duas vezes. R3: Não é permitido responder após a data de encerramento.
-Gerar Relatório (CSV) (#101) | 2 | João Magno | R1: A exportação de relatório (CSV) só é permitida se o formulário tiver pelo menos uma resposta.
-Restringir Gestão por Dept. (#106) | 3 | João Magno | R1: Admin (Coordenador) só deve ver/gerenciar turmas do seu próprio departamento. R2: Tentativa de acesso direto a turmas de outros departamentos deve ser bloqueada.
+Importar dados do SIGAA (#98) | 3 | Guilherme | R1: Se a turma/usuário não existe, deve ser criado no banco. R2: Ao criar um novo usuário, seu status deve ser "pendente". R3: Se a fonte de dados (SIGAA) falhar, nada deve ser criado.
+Atualizar base da dados com os dados do SIGAA (#108) | 5 | Guilherme | R1: Se o dado (ex: e-mail) mudou, deve ser atualizado. R2: Se usuário for matriculado em nova turma, criar relacionamento. R3: Usuários/turmas não devem ser duplicados (Idempotência).
+Cadastrar usuários do sistema (#100) | 3 | Guilherme | R1: Enviar e-mail de "Definição de Senha" ao criar usuário "pendente". R2: Usuário sem e-mail ou com e-mail inválido deve gerar erro. R3: Não enviar e-mail para usuários já "ativos".
+Sistema de definição de senha (#105) | 2 | Guilherme | R1: Link válido leva à página de senha. R2: Senhas devem ser idênticas. R3: Status do usuário muda de "pendente" para "ativo" após sucesso.
+| Redefinição de senha (#107) | 2 | Guilherme | R1: Usuário ativo solicita link. R2: Link é enviado ao e-mail cadastrado. R3: Link leva ao sistema em página que permite cadastrar nova senha. |
+Autenticação e Ativação de Contas (#104) | 2 | João Magno | R1: Login pode ser feito por email OU matrícula. R2: Usuário "pendente" não pode logar, devendo ser instruído a ativar a conta (via "Esqueci senha"). R3: Admin vê menu "Gerenciamento".
+Criar Template de Avaliação (#103) | 8 | João Magno | R1: Formulário deve ser associado a um Template existente. R2: Formulário deve ser associado a pelo menos uma Turma. R3: Formulário deve ter uma data de encerramento.
+Criar Formulário de Avaliação (#102) | 8 | João Magno | R1: Formulário deve ser associado a um Template existente. R2: Formulário deve ser associado a pelo menos uma Turma. R3: Formulário deve ter uma data de encerramento.
+Responder Formulário (#99) | 3 | João Magno | R1: Participante só pode responder formulários de turmas onde está matriculado. R2: Não é permitido responder o mesmo formulário duas vezes. R3: Não é permitido responder após a data de encerramento.
+Gerar Relatório (CSV) (#101) | 3 | João Magno | R1: A exportação de relatório (CSV) só é permitida se o formulário tiver pelo menos uma resposta.
+Restringir Gestão por Dept. (#106) | 5 | João Magno | R1: Admin (Coordenador) só deve ver/gerenciar turmas do seu próprio departamento. R2: Tentativa de acesso direto a turmas de outros departamentos deve ser bloqueada.
 Visualização de templates (#111) | 2 | Pedro Conti | R1: Usuário logado deve ver os templates que tem. R2: Usuário logado deve ser capaz de editar os templates e deletá-los se quiser.
-Edição e deleção de templates (#112) | 5 | Pedro Conti | R1: Usuário logado deve conseguir editar os templates que tem. R2: Usuário logado deve ser capaz de editar (e de deletá-los se quiser).
-Visualizar formulários a serem preenchidos (#109) | 8 | Rodrigo Rafik | R1: Cada tipo de usuário deve ser capaz de ver formulários para serem preenchidos.
-Visualizar resposta dos formulários (#110) | 8 | Rodrigo Rafik | R1: Garantir que o administrador seja capaz de ver as respostas dos formulários.
-Distinção entre formulários de docentes e discentes (#113) | 3 | Rodrigo Rafik | R1: Garantir que os formulários sejam diferentes para docente e discente. R2: Cada tipo de usuário (docente ou discente) só deve ser capaz de ver o tipo de formulário para seu tipo de usuário.
+Edição e deleção de templates (#112) | 8 | Pedro Conti | R1: Usuário logado deve conseguir editar os templates que tem. R2: Usuário logado deve ser capaz de editar (e de deletá-los se quiser).
+Visualizar formulários a serem preenchidos (#109) | 3 | Rodrigo Rafik | R1: Cada tipo de usuário deve ser capaz de ver formulários para serem preenchidos.
+Visualizar resposta dos formulários (#110) | 3 | Rodrigo Rafik | R1: Garantir que o administrador seja capaz de ver as respostas dos formulários.
+Distinção entre formulários de docentes e discentes (#113) | 5 | Rodrigo Rafik | R1: Garantir que os formulários sejam diferentes para docente e discente. R2: Cada tipo de usuário (docente ou discente) só deve ser capaz de ver o tipo de formulário para seu tipo de usuário.
 Total de Pontos | 52 |   |  
 
 
