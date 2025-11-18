@@ -137,8 +137,3 @@ Admin exporta os resultados de um formulário como um arquivo CSV.
 - João Magno - 232038077 : Issues 106, 101, 103, 99, 102, 104;
 - Pedro Conti - 221039245 : Issues 112, 111;
 - Rodrigo Rafik - 232009502 : Issues 109, 113, 110.
-
-# FALTA COLOCAR
-
-- Lembre-se de atribuir os pontos para as histórias de usuário para o cálculo da
-métrica velocity.
