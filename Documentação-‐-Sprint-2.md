@@ -34,7 +34,7 @@ Na garantia da qualidade, seguimos o ciclo Red-Green-Refactor. Começamos sempre
 Também aplicamos internamente o princípio DRY. Buscamos centralizar lógicas repetidas e reutilizar componentes, tanto no código da aplicação quanto nos passos dos testes automatizados. Isso manteve nossa base de código mais limpa, reduziu a complexidade e facilitou a manutenção do projeto ao evitar duplicações desnecessárias no meio dos PRs.
 
 ## Kanban e divisão de issues em cada feature
-<img width="1237" height="1008" alt="image" src="https://github.com/user-attachments/assets/9a3544ca-f355-45be-8b54-8889182f81fd" />
+<img width="1237" height="1008" alt="image" src="https://github.com/user-attachments/assets/37282570-954c-40ac-b438-e6d598953466" />
 
 Definimos os owners de cada issue, como pode ser visto na imagem.
 O conteúdo de cada PR foi dividido por feature em grande parte dos casos, então uma branch aglutinou mais de uma issue. Isso se deve ao fato de, por algumas issues serem muito próximas, executar o teste manual da aplicação muitas vezes não fazia sentido de ser feito uma issue por vez.
