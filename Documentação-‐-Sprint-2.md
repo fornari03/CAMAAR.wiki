@@ -36,7 +36,9 @@ Também aplicamos internamente o princípio DRY. Buscamos centralizar lógicas r
 ## Kanban e divisão de issues em cada feature
 <img width="1043" height="1003" alt="image" src="https://github.com/user-attachments/assets/6990035c-35cb-486e-ba12-8e54dc0b5e70" />
 
+Definimos os owners de cada issue, como pode ser visto na imagem.
 O conteúdo de cada PR foi dividido por feature em grande parte dos casos, então uma branch aglutinou mais de uma issue. Isso se deve ao fato de, por algumas issues serem muito próximas, executar o teste manual da aplicação muitas vezes não fazia sentido de ser feito uma issue por vez.
+
 As features juntaram issues da seguinte forma:
 
 ## 1. Gestão de estado do usuário e autenticação (Feature: Login)
