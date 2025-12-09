@@ -1,9 +1,10 @@
 # Documentação Sprint 2
 
-Este documento detalha as decisões de engenharia, estratégias de testes e modelagem de dados adotadas para resolver os problemas complexos da Sprint 2.
+Este documento detalha as decisões de engenharia, estratégias de testes e modelagem de dados adotadas para resolver os problemas da Sprint 2.
 
 
-## 1. Gestão de Estado e Autenticação (Feature: Login)
+## 1. Gestão de estado do usuário e autenticação (Feature: Login)
+
 ### Desafio Técnico
 O sistema precisava garantir que operações críticas (como criar usuários) fossem restritas a administradores, mas testar isso em testes de unidade de controller (`Controller Specs`) é difícil pois não há um navegador real mantendo o cookie de sessão.
 ### Estratégia de Resolução e Testes
@@ -17,11 +18,9 @@ O sistema precisava garantir que operações críticas (como criar usuários) fo
     *   `Usuario` (Docente) **1..N** `Turma` (via `foreign_key: id_docente`).
 
 
-
 ## 2. Dinamismo em Formulários Complexos (Feature: Templates)
 
 ### Desafio Técnico
-
 A edição de templates de questionário envolve adicionar alternativas dinamicamente (para perguntas `Radio`/`Checkbox`). O ciclo tradicional de Request/Response do Rails não lida bem com campos que "aparecem" apenas no frontend sem persistência intermediária ou manipulação complexa de parâmetros.
 ### Estratégia de Resolução e Testes
 *   **Natureza dos Testes:** Testes de Aceitação/Sistema (`Cucumber` + `Capybara`).
@@ -47,12 +46,28 @@ Determinar quais usuários devem responder quais questionários baseando-se em s
     *   Foi explicitamente comentado no código ("JEITO ESCOLHIDO") para evitar o uso de `has_and_belongs_to_many`, permitindo que a tabela de junção (`matriculas`) tenha atributos próprios futuramente (como status da matrícula).
 
 
-## 4. Importação e Validação de Dados (Refactoring Geral)
+## 4. Importação e validação de dados do SIGAA (branch que foi, em partes, um refactoring geral)
 
 ### Desafio Técnico
-Garantir que os templates de teste criados em cenários BDD fossem encontrados na UI, onde os seletores CSS muitas vezes mudam ou são ambíguos.
+Garantir que os templates de teste criados em cenários BDD fossem encontrados na interface do usuário, onde os seletores CSS muitas vezes mudam ou são ambíguos.
 ### Estratégia de Resolução e Testes
 *   **Natureza dos Testes:** Testes de Interface (`Capybara`).
 *   **Workaround:** Refinamento de Seletores (`Scoping`).
     *   Em `visualiza_templates_steps.rb`, ao invés de buscar texto solto na página, os testes foram refatorados para buscar dentro de cartões específicos (`.card` ou similar).
     *   Strings de teste foram concatenadas (ex: "Nome - Semestre - Prof") para garantir unicidade na validação visual, contornando a limitação de verificar múltiplos campos separadamente em layouts densos.
+
+
+## 5. Features em ajuste (Branches que não sofreram o merge)
+
+Esta seção cobre iniciativas que passaram por desenvolvimento mas foram simplificadas, refatoradas ou tiveram sua abordagem inicial revista.
+### A. Fluxo de Definição de Senha (`feat/definir-senha`)
+*   **Objetivo Inicial:** Implementar um fluxo rigoroso onde usuários importados (sem senha) seriam obrigados a definir uma senha no primeiro acesso (status "pendente").
+*   **Evolução/Pivot:** A complexidade de gerenciar estados "Pendente" vs "Ativo" em validações de model (`validates :password`) causava atritos na importação em massa.
+*   **Solução Técnica Adotada:**
+    *   Relaxamento das validações no model `Usuario` (`chore: retira obrigatoriedades do campo de senha`), permitindo a criação de usuários via script de importação sem falhas de validação.
+    *   A lógica de "Login Pendente" foi mapeada em cenários BDD (`bdd-login-pendente`) mas a implementação estrita foi flexibilizada para priorizar a usabilidade da importação SIGAA.
+### B. Sincronização de Dados SIGAA (`feat/atualizar-dados-sigaa`)
+*   **Objetivo:** Manter dados de turmas e usuários sincronizados com fonte externa.
+*   **Status Técnica:**
+    *   Observou-se a remoção de arquivos de steps específicos (`deleted: src/features/step_definitions/atualizar_dados_sigaa_steps.rb`).
+    *   Isso indica que a estratégia de "atualização granular" via passos de cucumber foi substituída por uma abordagem de importação totalmente (provavelmente via Service Objects como `SigaaImporter`), centralizando a lógica e removendo a necessidade de testes de interface complexos para cada campo atualizado.
