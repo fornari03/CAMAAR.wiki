@@ -31,7 +31,7 @@ As features juntaram issues da seguinte forma:
 ### Desafio Técnico
 O sistema precisava garantir que operações críticas (como criar usuários) fossem restritas a administradores, mas testar isso em testes de unidade de controller (`Controller Specs`) é difícil pois não há um navegador real mantendo o cookie de sessão.
 ### Estratégia de Resolução e Testes
-*   **Natureza dos Testes:** Testes Unitários de Controller (`RSpec`).
+*   **Natureza principal dos testes:** Testes BDD e testes Unitários de Controller (`RSpec`).
 *   **Workaround:** Utilização de **Stubs** para isolamento de dependência.
     *   Em `spec/controllers/usuarios_controller_spec.rb`, contornamos o filtro `authenticate_admin` usando:
         `allow_any_instance_of(described_class).to receive(:authenticate_admin).and_return(true)`.
@@ -50,7 +50,7 @@ O sistema precisava garantir que operações críticas (como criar usuários) fo
 ### Desafio Técnico
 A edição de templates de questionário envolve adicionar alternativas dinamicamente (para perguntas `Radio`/`Checkbox`). O ciclo tradicional de Request/Response do Rails não lida bem com campos que "aparecem" apenas no frontend sem persistência intermediária ou manipulação complexa de parâmetros.
 ### Estratégia de Resolução e Testes
-*   **Natureza dos Testes:** Testes de Aceitação/Sistema (`Cucumber` + `Capybara`).
+*   **Natureza principal dos testes:** Testes de Aceitação/Sistema BDD (`Cucumber`) e TDD (´RSpec´);
 *   **Implementação:** O controller `TemplateQuestionsController` intercepta o parâmetro de `commit` (botão clicado). Se for "Adicionar Alternativa", ele adiciona uma string vazia ao array de conteúdo e salva sem validação (`save(validate: false)`), forçando um reload da página que renderiza o novo input.
 *   **Workaround nos Testes:**
     *   Em `editar_templates_steps.rb`, tivemos que lidar com o estado assíncrono do DOM. O teste verifica se o input existe; se não, clica no botão de adicionar e **aguarda o reload** implícito antes de tentar preencher o campo. Isso evita `ElementNotFound` errors comuns em SPAs ou forms dinâmicos.
@@ -72,7 +72,7 @@ A edição de templates de questionário envolve adicionar alternativas dinamica
 ### Desafio Técnico
 Determinar quais usuários devem responder quais questionários baseando-se em suas matrículas em turmas, sem criar redundância de dados excessiva.
 ### Estratégia de Resolução e Testes
-*   **Natureza dos Testes:** BDD (`Cucumber`) focado em Regras de Negócio.
+*   **Natureza principal dos testes:** BDD (`Cucumber`) focado em Regras de Negócio e TDD (´RSpec´);
 *   **Modelagem de Dados (Entidades):**
     *   Adotou-se o relacionamento **Many-to-Many** via tabela associativa entre `Usuario` e `Turma`:
         *   `Usuario` **1..N** `Matricula`
@@ -90,7 +90,7 @@ Determinar quais usuários devem responder quais questionários baseando-se em s
 ### Desafio Técnico
 Garantir que os templates de teste criados em cenários BDD fossem encontrados na interface do usuário, onde os seletores CSS muitas vezes mudam ou são ambíguos.
 ### Estratégia de Resolução e Testes
-*   **Natureza dos Testes:** Testes de Interface (`Capybara`).
+*   **Natureza principal dos testes:** Testes de Interface BDD (`Capybara`) e TDD (´RSpec´);
 *   **Workaround:** Refinamento de Seletores (`Scoping`).
     *   Em `visualiza_templates_steps.rb`, ao invés de buscar texto solto na página, os testes foram refatorados para buscar dentro de cartões específicos (`.card` ou similar).
     *   Strings de teste foram concatenadas (ex: "Nome - Semestre - Prof") para garantir unicidade na validação visual, contornando a limitação de verificar múltiplos campos separadamente em layouts densos.
