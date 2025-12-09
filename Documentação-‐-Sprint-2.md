@@ -15,7 +15,7 @@ Este documento detalha as decisões de engenharia, estratégias de testes e mode
 Responsável: João Magno
 
 ### Product Owner
-Responsável: Guilherme Fornari
+Responsável: Rodrigo Rafik
 
 ## Paradigmas
 
