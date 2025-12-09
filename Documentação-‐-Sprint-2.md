@@ -27,6 +27,7 @@ As features juntaram issues da seguinte forma:
 ## 1. Gestão de estado do usuário e autenticação (Feature: Login)
 **Issues envolvidas:** #104 #105 #107
 **Branches Envolvidas:** `feature/login`, `feature-login`, `refatorando-login`
+
 ### Desafio Técnico
 O sistema precisava garantir que operações críticas (como criar usuários) fossem restritas a administradores, mas testar isso em testes de unidade de controller (`Controller Specs`) é difícil pois não há um navegador real mantendo o cookie de sessão.
 ### Estratégia de Resolução e Testes
@@ -41,6 +42,9 @@ O sistema precisava garantir que operações críticas (como criar usuários) fo
 
 
 ## 2. Implementando templates com padrões (Feature: Templates)
+<img width="213" height="76" alt="image" src="https://github.com/user-attachments/assets/b10d27fe-bade-4058-b866-d64b9c2445fe" />
+
+
 **Issues envolvidas:** #102 #111 #112
 **Branches Envolvidas:** `feature/templates`, `feat/cadastrar-usuarios`
 ### Desafio Técnico
@@ -56,8 +60,15 @@ A edição de templates de questionário envolve adicionar alternativas dinamica
 
 
 ## 3. Distribuição de Avaliações e Modelagem (Feature: Distribuição)
+<img width="213" height="76" alt="image" src="https://github.com/user-attachments/assets/306f66ff-91ff-4103-8711-8f1db5388844" />
+
+
+<img width="286" height="68" alt="image" src="https://github.com/user-attachments/assets/55c742a3-227e-472f-86cc-c5cb864b57fc" />
+
+
 **Issues envolvidas:** #103 #109
 **Branches Envolvidas:** `feat/distribuicao-avaliacoes`
+
 ### Desafio Técnico
 Determinar quais usuários devem responder quais questionários baseando-se em suas matrículas em turmas, sem criar redundância de dados excessiva.
 ### Estratégia de Resolução e Testes
@@ -71,6 +82,9 @@ Determinar quais usuários devem responder quais questionários baseando-se em s
 
 
 ## 4. Importação e validação de dados do SIGAA (branch que foi, em partes, um refactoring geral)
+<img width="382" height="67" alt="image" src="https://github.com/user-attachments/assets/02aeaf57-d5e0-469a-a2ac-46d662aca478" />
+
+
 **Issues envolvidas:** #98 #108
 **Branches Envolvidas:** `feat/importar-dados-sigaa`, `feature-login`, `feat/atualizar-dados-sigaa`
 ### Desafio Técnico
