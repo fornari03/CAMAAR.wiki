@@ -32,6 +32,9 @@ O conteúdo de cada PR foi dividido por feature em grande parte dos casos, entã
 As features juntaram issues da seguinte forma:
 
 ## 1. Gestão de estado do usuário e autenticação (Feature: Login)
+<img width="251" height="80" alt="image" src="https://github.com/user-attachments/assets/b71011af-3221-478f-992a-e891464fba1e" />
+
+
 **Issues envolvidas:** #104 #105 #107
 **Branches Envolvidas:** `feature/login`, `feature-login`, `refatorando-login`
 
