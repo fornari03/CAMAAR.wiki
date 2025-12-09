@@ -23,6 +23,7 @@ Responsável: Rodrigo Rafik
 
 <img width="546" height="67" alt="image" src="https://github.com/user-attachments/assets/5e3cd05c-59ab-479b-b0bd-512e2ff1b5a0" />
 
+Nos testes acima também estão inclusos os cenários bônus, que passaram.
 
 ## Paradigmas
 
