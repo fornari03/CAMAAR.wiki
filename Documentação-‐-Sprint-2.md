@@ -31,7 +31,7 @@ Para organizar o desenvolvimento, adotamos a estratégia de Vertical Slicing. Em
 
 Na garantia da qualidade, seguimos o ciclo Red-Green-Refactor. Começamos sempre escrevendo testes que falhavam (Red), implementávamos apenas o código necessário para fazê-los passar (Green) e, em seguida, melhorávamos a estrutura do código (Refactor). Essa disciplina guiou nosso design e garantiu que as funcionalidades já nascessem testadas.
 
-Também plicamos internamente o princípio DRY. Buscamos centralizar lógicas repetidas e reutilizar componentes, tanto no código da aplicação quanto nos passos dos testes automatizados. Isso manteve nossa base de código mais limpa, reduziu a complexidade e facilitou a manutenção do projeto ao evitar duplicações desnecessárias no meio dos PRs.
+Também aplicamos internamente o princípio DRY. Buscamos centralizar lógicas repetidas e reutilizar componentes, tanto no código da aplicação quanto nos passos dos testes automatizados. Isso manteve nossa base de código mais limpa, reduziu a complexidade e facilitou a manutenção do projeto ao evitar duplicações desnecessárias no meio dos PRs.
 
 ## Kanban e divisão de issues em cada feature
 <img width="1043" height="1003" alt="image" src="https://github.com/user-attachments/assets/6990035c-35cb-486e-ba12-8e54dc0b5e70" />
