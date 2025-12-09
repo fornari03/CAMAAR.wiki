@@ -2,9 +2,16 @@
 
 Este documento detalha as decisões de engenharia, estratégias de testes e modelagem de dados adotadas para resolver os problemas da Sprint 2.
 
+## Kanban e divisão de issues em cada feature
+<img width="1043" height="1003" alt="image" src="https://github.com/user-attachments/assets/6990035c-35cb-486e-ba12-8e54dc0b5e70" />
+
+O conteúdo de cada PR foi dividido por feature em grande parte dos casos, então uma branch aglutinou mais de uma issue. Isso se deve ao fato de, por algumas issues serem muito próximas, executar o teste manual da aplicação muitas vezes não fazia sentido de ser feito uma issue por vez.
+As features juntaram issues da seguinte forma:
+
 
 ## 1. Gestão de estado do usuário e autenticação (Feature: Login)
-
+**Issues envolvidas:** #104 #105 #107
+**Branches Envolvidas:** `feature/login`, `feature-login`, `refatorando-login`
 ### Desafio Técnico
 O sistema precisava garantir que operações críticas (como criar usuários) fossem restritas a administradores, mas testar isso em testes de unidade de controller (`Controller Specs`) é difícil pois não há um navegador real mantendo o cookie de sessão.
 ### Estratégia de Resolução e Testes
@@ -18,8 +25,9 @@ O sistema precisava garantir que operações críticas (como criar usuários) fo
     *   `Usuario` (Docente) **1..N** `Turma` (via `foreign_key: id_docente`).
 
 
-## 2. Dinamismo em Formulários Complexos (Feature: Templates)
-
+## 2. Implementando templates com padrões (Feature: Templates)
+**Issues envolvidas:** #102 #111 #112
+**Branches Envolvidas:** `feature/templates`, `feat/cadastrar-usuarios`
 ### Desafio Técnico
 A edição de templates de questionário envolve adicionar alternativas dinamicamente (para perguntas `Radio`/`Checkbox`). O ciclo tradicional de Request/Response do Rails não lida bem com campos que "aparecem" apenas no frontend sem persistência intermediária ou manipulação complexa de parâmetros.
 ### Estratégia de Resolução e Testes
@@ -33,7 +41,8 @@ A edição de templates de questionário envolve adicionar alternativas dinamica
 
 
 ## 3. Distribuição de Avaliações e Modelagem (Feature: Distribuição)
-
+**Issues envolvidas:** #103 #109
+**Branches Envolvidas:** `feat/distribuicao-avaliacoes`
 ### Desafio Técnico
 Determinar quais usuários devem responder quais questionários baseando-se em suas matrículas em turmas, sem criar redundância de dados excessiva.
 ### Estratégia de Resolução e Testes
@@ -47,7 +56,8 @@ Determinar quais usuários devem responder quais questionários baseando-se em s
 
 
 ## 4. Importação e validação de dados do SIGAA (branch que foi, em partes, um refactoring geral)
-
+**Issues envolvidas:** #98 #108
+**Branches Envolvidas:** `feat/importar-dados-sigaa`, `feature-login`, `feat/atualizar-dados-sigaa`
 ### Desafio Técnico
 Garantir que os templates de teste criados em cenários BDD fossem encontrados na interface do usuário, onde os seletores CSS muitas vezes mudam ou são ambíguos.
 ### Estratégia de Resolução e Testes
@@ -58,7 +68,6 @@ Garantir que os templates de teste criados em cenários BDD fossem encontrados n
 
 
 ## 5. Features em ajuste (Branches que não sofreram o merge)
-
 Esta seção cobre iniciativas que passaram por desenvolvimento mas foram simplificadas, refatoradas ou tiveram sua abordagem inicial revista.
 ### A. Fluxo de Definição de Senha (`feat/definir-senha`)
 *   **Objetivo Inicial:** Implementar um fluxo rigoroso onde usuários importados (sem senha) seriam obrigados a definir uma senha no primeiro acesso (status "pendente").
