@@ -17,6 +17,13 @@ Responsável: João Magno
 ### Product Owner
 Responsável: Rodrigo Rafik
 
+## Resultados gerais
+<img width="666" height="75" alt="image" src="https://github.com/user-attachments/assets/70900799-c25a-4d8f-99fc-9275208d1c23" />
+
+
+<img width="546" height="67" alt="image" src="https://github.com/user-attachments/assets/5e3cd05c-59ab-479b-b0bd-512e2ff1b5a0" />
+
+
 ## Paradigmas
 
 Para organizar o desenvolvimento, adotamos a estratégia de Vertical Slicing. Em vez de construir o sistema por camadas técnicas isoladas, tentamos implementar cada funcionalidade de ponta a ponta — do banco de dados até a interface visual. Isso permitiu que fossem entregues fatias completas e utilizáveis do sistema a cada etapa, facilitando a validação contínua do que estava sendo construído.
