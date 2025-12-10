@@ -47,9 +47,9 @@ Nossa ideia para o uso do kanban nas 4 colunas (Backlog, Doing, Done, Accepted) 
 - **Done:** Issues que foram implementadas e estão aguardando revisão ou testes finais.
 - **Accepted:** Issues que foram revisadas, testadas e aprovadas para integração ao código principal.
 
-# Análise das Features Desenvolvidas
+# Análise das Funcionalidades Desenvolvidas
 
-## Importação e atualização de dados do SIGAA (JSONs)
+## Importação e Atualização de Dados do SIGAA (JSONs)
 
 ### **Owner:** Guilherme Fornari
 
@@ -66,9 +66,73 @@ Cucumber:
 
 <img width="229" height="72" alt="image" src="https://github.com/user-attachments/assets/21b2a777-8a33-4c26-b59f-0b1cff2c90eb" />
 
+```shell
+bundle exec cucumber features/importar_dados_sigaa.feature features/atualizar_dados_sigaa.feature
+```
+
 Rspec:
 
 <img width="254" height="72" alt="image" src="https://github.com/user-attachments/assets/d2a116fd-7873-4f10-98f4-b1a4ea54c38d" />
 
+```shell
+bundle exec rspec spec/services/sigaa_importer_spec.rb
+```
+
 ### GUI
 <img width="800" height="416" alt="image" src="https://github.com/user-attachments/assets/52c6155b-03fe-49f9-9b0c-f89a79f67f13" />
+
+
+## Cadastro de Usuários
+
+### **Owner:** Guilherme Fornari
+
+### **Features Implementadas**
+- [#100](https://github.com/EngSwCIC/CAMAAR/issues/100)
+
+### **Descrição**
+Implementação da funcionalidade de "cadastro" de usuários novos. O administrador, ao importar os dados do SIGAA, pré-cadastra os usuários novos no sistema. É enviado um email com um link de definição de senha para o e-mail do usuário, permitindo que ele defina sua própria senha e ative sua conta. O email é visualizado de forma simulada no navegador, utilizando o `letter_opener`.
+
+### **Cobertura de Testes:**
+
+Cucumber:
+
+mock
+
+Rspec:
+
+mock
+
+### GUI
+
+mock
+
+
+## Sistema de Definição de Senha
+
+### **Owner:** Guilherme Fornari
+
+### **Features Implementadas**
+- [#100](https://github.com/EngSwCIC/CAMAAR/issues/100)
+
+### **Descrição**
+Implementação do sistema de definição de senha para novos usuários. Após o pré-cadastro via importação do SIGAA, os usuários recebem um email com um link para definir sua senha. O usuário será redirecionado para uma página onde poderá criar uma nova senha. Após a definição da senha, o usuário poderá acessar o sistema normalmente, depois de fazer login.
+
+### **Cobertura de Testes:**
+Cucumber:
+
+mock 
+
+Rspec:
+
+mock
+
+## GUI
+
+mock
+
+## Sistema de Login
+
+### **Owner:** Pedro Conti
+
+### **Features Implementadas**
+- [#104](https://github.com/EngSwCIC/CAMAAR/issues/104)
