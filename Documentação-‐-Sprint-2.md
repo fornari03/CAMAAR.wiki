@@ -146,6 +146,20 @@ bundle exec rspec spec/requests/definir_senha_spec.rb
 ### **Features Implementadas**
 - [#104](https://github.com/EngSwCIC/CAMAAR/issues/104)
 
+### **Descrição**
+Implementação do sistema de login básico para usuários autenticados. Usuários podem acessar o sistema utilizando suas credenciais.
+
+### **Cobertura de Testes:**
+Cucumber:
+
+<img width="514" height="72" alt="image" src="https://github.com/user-attachments/assets/746e70c3-6f25-4637-ab5f-c3314bdfd8ad" />
+
+```shell
+bundle exec cucumber features/autenticacao.feature
+```
+
+---
+
 ## GUI
 
 <img width="800" height="416" alt="image" src="https://github.com/user-attachments/assets/63d10a66-796b-4f85-a04e-6aadee47b99e" />
