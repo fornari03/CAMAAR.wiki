@@ -98,7 +98,15 @@ Cucumber:
 
 <img width="227" height="72" alt="image" src="https://github.com/user-attachments/assets/87b473e1-4bb7-402a-bd84-0b31a11be26c" />
 
+```shell
+bundle exec cucumber features/cadastrar_usuarios.feature
+```
+
 Rspec: mesmo da anterior.
+
+```shell
+bundle exec rspec spec/services/sigaa_importer_spec.rb
+```
 
 ---
 
@@ -117,9 +125,17 @@ Cucumber:
 
 <img width="227" height="72" alt="image" src="https://github.com/user-attachments/assets/906017b0-bd91-4acd-8f08-6068568cb9ca" />
 
+```shell
+bundle exec cucumber features/definir_senha_usuario.feature
+```
+
 Rspec:
 
 <img width="255" height="72" alt="image" src="https://github.com/user-attachments/assets/56324189-a69d-4e23-a112-fe58f753c21b" />
+
+```shell
+bundle exec rspec spec/requests/definir_senha_spec.rb
+```
 
 ---
 
@@ -131,4 +147,12 @@ Rspec:
 - [#104](https://github.com/EngSwCIC/CAMAAR/issues/104)
 
 ## GUI
+
+<img width="800" height="416" alt="image" src="https://github.com/user-attachments/assets/63d10a66-796b-4f85-a04e-6aadee47b99e" />
+
 <img width="800" height="416" alt="image" src="https://github.com/user-attachments/assets/52c6155b-03fe-49f9-9b0c-f89a79f67f13" />
+
+<img width="800" height="416" alt="image" src="https://github.com/user-attachments/assets/4b704c5c-42c2-4c92-8007-d0d4d063086a" />
+
+<img width="800" height="416" alt="image" src="https://github.com/user-attachments/assets/897c06fe-028b-42be-9909-deedab5c2d4c" />
+
