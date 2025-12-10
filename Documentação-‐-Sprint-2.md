@@ -1,6 +1,6 @@
 # Documentação Sprint 2
 
-Este documento detalha as decisões de engenharia, estratégias de testes e modelagem de dados adotadas para resolver os problemas da Sprint 2. Essa Sprint focou na implementaçãp das funcionalidades desejadas para a aplicação, bem como nos testes `Cucumber` e `rspec`, por meio de um desenvolvimento orientado a testes - **TDD**.
+Este documento detalha as decisões de engenharia, estratégias de testes e modelagem de dados adotadas para resolver os problemas da Sprint 2. Essa Sprint focou na implementação das funcionalidades desejadas para a aplicação, bem como nos testes `Cucumber` e `rspec`, por meio de um desenvolvimento orientado a testes - **TDD**.
 
 ## Integrantes
 
