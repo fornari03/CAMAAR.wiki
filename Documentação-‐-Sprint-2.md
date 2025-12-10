@@ -49,6 +49,8 @@ Nossa ideia para o uso do kanban nas 4 colunas (Backlog, Doing, Done, Accepted) 
 - **Done:** Issues que foram implementadas e estão aguardando revisão ou testes finais.
 - **Accepted:** Issues que foram revisadas, testadas e aprovadas para integração ao código principal.
 
+Por exemplo, a feature de `redefinir senha` foi implementada, mas não foi devidamente testada pelo PO a tempo de ser integrada à branch principal da Sprint e, portanto, não configura como `Accepted`.
+
 # Análise das Funcionalidades Desenvolvidas
 
 ## Importação e Atualização de Dados do SIGAA (JSONs)
