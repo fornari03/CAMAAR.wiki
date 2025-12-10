@@ -49,91 +49,26 @@ Nossa ideia para o uso do kanban nas 4 colunas (Backlog, Doing, Done, Accepted) 
 
 # Análise das Features Desenvolvidas
 
-## 1. Gestão de estado do usuário e autenticação (Feature: Login)
-<img width="251" height="80" alt="image" src="https://github.com/user-attachments/assets/b71011af-3221-478f-992a-e891464fba1e" />
+## Importação e atualização de dados do SIGAA (JSONs)
 
+### **Owner:** Guilherme Fornari
 
-**Issues envolvidas:** #104 #105 #107
-**Branches Envolvidas:** `feature/login`, `feature-login`, `refatorando-login`
+### **Features Implementadas**
+- [#98](https://github.com/EngSwCIC/CAMAAR/issues/98)
+- [#108](https://github.com/EngSwCIC/CAMAAR/issues/108)
 
-### Desafio Técnico
-O sistema precisava garantir que operações críticas (como criar usuários) fossem restritas a administradores, mas testar isso em testes de unidade de controller (`Controller Specs`) é difícil pois não há um navegador real mantendo o cookie de sessão.
-### Estratégia de Resolução e Testes
-*   **Natureza principal dos testes:** Testes BDD e testes Unitários de Controller (`RSpec`).
-*   **Workaround:** Utilização de **Stubs** para isolamento de dependência.
-    *   Em `spec/controllers/usuarios_controller_spec.rb`, contornamos o filtro `authenticate_admin` usando:
-        `allow_any_instance_of(described_class).to receive(:authenticate_admin).and_return(true)`.
-    *   Isso permite testar a lógica interna das _actions_ (`create`, `update`) sem a complexidade de criar uma sessão real a cada teste.
-*   **Relacionamento entre Entidades:**
-    *   `Usuario` é a entidade central. Possui um campo `password_digest` gerido pelo `has_secure_password` (Bcrypt).
-    *   `Usuario` (Docente) **1..N** `Turma` (via `foreign_key: id_docente`).
+### **Descrição**
+Aqui foi seguido o princípio de uma branch por feature. Implementação de funcionalidades para importar e atualizar dados de usuários, turmas e matérias a partir de arquivos JSON que simulam a API do SIGAA. Foi desenvolvido um serviço que lê os arquivos JSON, processa os dados e atualiza o banco de dados da aplicação conforme necessário, atualizando inclusive registros existentes. Na primeira vez que é clicado o botão de importação, todos os dados são inseridos. Em importações subsequentes, apenas os dados que foram alterados ou novos registros são adicionados ou atualizados, e os demais botões da tela de Gerenciamento são habilitados.
 
+### **Cobertura de Testes:**
 
-## 2. Implementando templates com padrões (Feature: Templates)
-<img width="213" height="76" alt="image" src="https://github.com/user-attachments/assets/b10d27fe-bade-4058-b866-d64b9c2445fe" />
+Cucumber:
 
+<img width="229" height="72" alt="image" src="https://github.com/user-attachments/assets/21b2a777-8a33-4c26-b59f-0b1cff2c90eb" />
 
-**Issues envolvidas:** #102 #111 #112
-**Branches Envolvidas:** `feature/templates`, `feat/cadastrar-usuarios`
-### Desafio Técnico
-A edição de templates de questionário envolve adicionar alternativas dinamicamente (para perguntas `Radio`/`Checkbox`). O ciclo tradicional de Request/Response do Rails não lida bem com campos que "aparecem" apenas no frontend sem persistência intermediária ou manipulação complexa de parâmetros.
-### Estratégia de Resolução e Testes
-*   **Natureza principal dos testes:** Testes de Aceitação/Sistema BDD (`Cucumber`) e TDD (´RSpec´);
-*   **Implementação:** O controller `TemplateQuestionsController` intercepta o parâmetro de `commit` (botão clicado). Se for "Adicionar Alternativa", ele adiciona uma string vazia ao array de conteúdo e salva sem validação (`save(validate: false)`), forçando um reload da página que renderiza o novo input.
-*   **Workaround nos Testes:**
-    *   Em `editar_templates_steps.rb`, tivemos que lidar com o estado assíncrono do DOM. O teste verifica se o input existe; se não, clica no botão de adicionar e **aguarda o reload** implícito antes de tentar preencher o campo. Isso evita `ElementNotFound` errors comuns em SPAs ou forms dinâmicos.
-*   **Relacionamento entre Entidades:**
-    *   `Template` **1..N** `TemplateQuestion` (Questão).
-    *   `TemplateQuestion` armazena as alternativas como um array serializado ou JSON (campo `content`), simplificando a necessidade de uma tabela extra `Alternativas` para casos simples.
+Rspec:
 
+<img width="254" height="72" alt="image" src="https://github.com/user-attachments/assets/d2a116fd-7873-4f10-98f4-b1a4ea54c38d" />
 
-## 3. Distribuição de Avaliações e Modelagem (Feature: Distribuição)
-<img width="213" height="76" alt="image" src="https://github.com/user-attachments/assets/306f66ff-91ff-4103-8711-8f1db5388844" />
-
-
-<img width="286" height="68" alt="image" src="https://github.com/user-attachments/assets/55c742a3-227e-472f-86cc-c5cb864b57fc" />
-
-
-**Issues envolvidas:** #103 #109
-**Branches Envolvidas:** `feat/distribuicao-avaliacoes`
-
-### Desafio Técnico
-Determinar quais usuários devem responder quais questionários baseando-se em suas matrículas em turmas, sem criar redundância de dados excessiva.
-### Estratégia de Resolução e Testes
-*   **Natureza principal dos testes:** BDD (`Cucumber`) focado em Regras de Negócio e TDD (´RSpec´);
-*   **Modelagem de Dados (Entidades):**
-    *   Adotou-se o relacionamento **Many-to-Many** via tabela associativa entre `Usuario` e `Turma`:
-        *   `Usuario` **1..N** `Matricula`
-        *   `Turma` **1..N** `Matricula`
-        *   Logo, `Usuario` has_many `Turmas` `through: :matriculas`.
-    *   Foi explicitamente comentado no código ("JEITO ESCOLHIDO") para evitar o uso de `has_and_belongs_to_many`, permitindo que a tabela de junção (`matriculas`) tenha atributos próprios futuramente (como status da matrícula).
-
-
-## 4. Importação e validação de dados do SIGAA (branch que foi, em partes, um refactoring geral)
-<img width="382" height="67" alt="image" src="https://github.com/user-attachments/assets/02aeaf57-d5e0-469a-a2ac-46d662aca478" />
-
-
-**Issues envolvidas:** #98 #108
-**Branches Envolvidas:** `feat/importar-dados-sigaa`, `feature-login`, `feat/atualizar-dados-sigaa`
-### Desafio Técnico
-Garantir que os templates de teste criados em cenários BDD fossem encontrados na interface do usuário, onde os seletores CSS muitas vezes mudam ou são ambíguos.
-### Estratégia de Resolução e Testes
-*   **Natureza principal dos testes:** Testes de Interface BDD (`Capybara`) e TDD (´RSpec´);
-*   **Workaround:** Refinamento de Seletores (`Scoping`).
-    *   Em `visualiza_templates_steps.rb`, ao invés de buscar texto solto na página, os testes foram refatorados para buscar dentro de cartões específicos (`.card` ou similar).
-    *   Strings de teste foram concatenadas (ex: "Nome - Semestre - Prof") para garantir unicidade na validação visual, contornando a limitação de verificar múltiplos campos separadamente em layouts densos.
-
-
-## 5. Features em ajuste (Branches que não sofreram o merge)
-Esta seção cobre iniciativas que passaram por desenvolvimento mas foram simplificadas, refatoradas ou tiveram sua abordagem inicial revista.
-### A. Fluxo de Definição de Senha (`feat/definir-senha`)
-*   **Objetivo Inicial:** Implementar um fluxo rigoroso onde usuários importados (sem senha) seriam obrigados a definir uma senha no primeiro acesso (status "pendente").
-*   **Evolução/Pivot:** A complexidade de gerenciar estados "Pendente" vs "Ativo" em validações de model (`validates :password`) causava atritos na importação em massa.
-*   **Solução Técnica Adotada:**
-    *   Relaxamento das validações no model `Usuario` (`chore: retira obrigatoriedades do campo de senha`), permitindo a criação de usuários via script de importação sem falhas de validação.
-    *   A lógica de "Login Pendente" foi mapeada em cenários BDD (`bdd-login-pendente`) mas a implementação estrita foi flexibilizada para priorizar a usabilidade da importação SIGAA.
-### B. Sincronização de Dados SIGAA (`feat/atualizar-dados-sigaa`)
-*   **Objetivo:** Manter dados de turmas e usuários sincronizados com fonte externa.
-*   **Status Técnica:**
-    *   Observou-se a remoção de arquivos de steps específicos (`deleted: src/features/step_definitions/atualizar_dados_sigaa_steps.rb`).
-    *   Isso indica que a estratégia de "atualização granular" via passos de cucumber foi substituída por uma abordagem de importação totalmente (provavelmente via Service Objects como `SigaaImporter`), centralizando a lógica e removendo a necessidade de testes de interface complexos para cada campo atualizado.
+### GUI
+<img width="800" height="416" alt="image" src="https://github.com/user-attachments/assets/52c6155b-03fe-49f9-9b0c-f89a79f67f13" />
