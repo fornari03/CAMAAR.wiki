@@ -158,45 +158,80 @@ Cucumber:
 ```shell
 bundle exec cucumber features/autenticacao.feature
 ```
-
 ## Sistema de Templates e Avaliações (Formulários)
 
 ### **Owner:** João Magno Lourenço Soares
 
+### **Features Implementadas**
+- [#102](https://github.com/EngSwCIC/CAMAAR/issues/102)
+- [#111](https://github.com/EngSwCIC/CAMAAR/issues/111)
+- [#112](https://github.com/EngSwCIC/CAMAAR/issues/112)
 
-2. Implementando templates com padrões (Feature: Templates)
-image
+### **Descrição**
+Implementação de templates de questionários com suporte a padrões dinâmicos. O principal desafio técnico envolveu a edição de alternativas para perguntas do tipo Radio/Checkbox, uma vez que o ciclo tradicional Request/Response do Rails não lida nativamente com campos inseridos dinamicamente no front-end sem persistência intermediária.
 
-Issues envolvidas: #102 #111 #112 Branches Envolvidas: feature/templates, feat/cadastrar-usuarios
-Desafio Técnico
+Para resolver isso, o TemplateQuestionsController foi configurado para interceptar o parâmetro de commit ("Adicionar Alternativa"). Ele adiciona uma string vazia ao array de conteúdo e utiliza save(validate: false) para forçar um reload da página que renderiza o novo input, contornando erros de validação prematuros. A modelagem definiu que Template possui 1..N TemplateQuestion, onde as alternativas são armazenadas como um array serializado (campo content), simplificando a estrutura do banco.
 
-A edição de templates de questionário envolve adicionar alternativas dinamicamente (para perguntas Radio/Checkbox). O ciclo tradicional de Request/Response do Rails não lida bem com campos que "aparecem" apenas no frontend sem persistência intermediária ou manipulação complexa de parâmetros.
-Estratégia de Resolução e Testes
+### **Cobertura de Testes:**
 
-    Natureza principal dos testes: Testes de Aceitação/Sistema BDD (Cucumber) e TDD (´RSpec´);
-    Implementação: O controller TemplateQuestionsController intercepta o parâmetro de commit (botão clicado). Se for "Adicionar Alternativa", ele adiciona uma string vazia ao array de conteúdo e salva sem validação (save(validate: false)), forçando um reload da página que renderiza o novo input.
-    Workaround nos Testes:
-        Em editar_templates_steps.rb, tivemos que lidar com o estado assíncrono do DOM. O teste verifica se o input existe; se não, clica no botão de adicionar e aguarda o reload implícito antes de tentar preencher o campo. Isso evita ElementNotFound errors comuns em SPAs ou forms dinâmicos.
-    Relacionamento entre Entidades:
-        Template 1..N TemplateQuestion (Questão).
-        TemplateQuestion armazena as alternativas como um array serializado ou JSON (campo content), simplificando a necessidade de uma tabela extra Alternativas para casos simples.
+A estratégia de testes focou em BDD (Cucumber) para aceitação do sistema e TDD (RSpec) para lógica unitária. Houve um cuidado especial no passo editar_templates_steps.rb para lidar com o estado assíncrono do DOM, aguardando o reload implícito da página antes de preencher novos campos, evitando erros de ElementNotFound.
 
-3. Distribuição de Avaliações e Modelagem (Feature: Distribuição)
-image image
+Cucumber:
 
-Issues envolvidas: #103 #109 Branches Envolvidas: feat/distribuicao-avaliacoes
-Desafio Técnico
+```shell
+bundle exec cucumber features/form_template_creation.feature features/criar_template.feature features/editar_templates.feature features/edit_and_delete_templates.feature features/visualiza_templates.feature
+```
+<img width="250" height="82" alt="image" src="https://github.com/user-attachments/assets/ba2a8d40-18a0-4c34-a8e1-202997a6affd" />
 
-Determinar quais usuários devem responder quais questionários baseando-se em suas matrículas em turmas, sem criar redundância de dados excessiva.
-Estratégia de Resolução e Testes
 
-    Natureza principal dos testes: BDD (Cucumber) focado em Regras de Negócio e TDD (´RSpec´);
-    Modelagem de Dados (Entidades):
-        Adotou-se o relacionamento Many-to-Many via tabela associativa entre Usuario e Turma:
-            Usuario 1..N Matricula
-            Turma 1..N Matricula
-            Logo, Usuario has_many Turmas through: :matriculas.
-        Foi explicitamente comentado no código ("JEITO ESCOLHIDO") para evitar o uso de has_and_belongs_to_many, permitindo que a tabela de junção (matriculas) tenha atributos próprios futuramente (como status da matrícula).
+Rspec:
+
+```shell
+bundle exec rspec spec/controllers/template_questions_controller_spec.rb --format documentation
+```
+<img width="636" height="82" alt="image" src="https://github.com/user-attachments/assets/f72f54ef-0bbb-48c1-90df-b4cfaf657bf4" />
+
+
+---
+
+## Distribuição de Avaliações e Modelagem
+
+### **Owner:** João Magno Lourenço Soares
+
+### **Features Implementadas**
+- [#99](https://github.com/EngSwCIC/CAMAAR/issues/99)
+- [#101](https://github.com/EngSwCIC/CAMAAR/issues/101)
+- [#103](https://github.com/EngSwCIC/CAMAAR/issues/103)
+- [#109](https://github.com/EngSwCIC/CAMAAR/issues/109)
+- [#111](https://github.com/EngSwCIC/CAMAAR/issues/111)
+
+### **Descrição**
+Desenvolvimento da lógica de distribuição, determinando quais usuários devem responder a quais questionários com base em suas matrículas. O desafio técnico foi modelar essa relação sem criar redundância excessiva de dados.
+
+Adotou-se um relacionamento Many-to-Many através de uma tabela associativa entre Usuario e Turma, utilizando o conceito de Matricula. Dessa forma:
+
+- `Usuario has_many :turmas, through: :matriculas`
+- `Turma has_many :usuarios, through: :matriculas`
+
+Optou-se explicitamente por não usar has_and_belongs_to_many para permitir que a tabela de junção (matriculas) possa ter atributos próprios no futuro, como o status da matrícula.
+
+### **Cobertura de Testes:**
+
+Testes focados nas Regras de Negócio (BDD) para garantir que a distribuição respeite as matrículas, e TDD para a integridade das associações dos modelos.
+
+Cucumber:
+
+```shell
+bundle exec cucumber features/responder_formulario.feature features/visualizar_result.feature features/painel_pendencias.feature features/distribuicao_avaliacoes.feature
+```
+<img width="636" height="82" alt="image" src="https://github.com/user-attachments/assets/29d01ff7-3561-42e4-8aac-71c3143ef4a8" />
+
+Rspec:
+
+```shell
+bundle exec rspec spec/controllers/respostas_controller_spec.rb spec/controllers/resultados_controller_spec.rb spec/models/resposta_spec.rb spec/models/resposta_item_spec.rb spec/models/matricula_spec.rb --format documentation
+```
+<img width="636" height="82" alt="image" src="https://github.com/user-attachments/assets/e02b2cda-35f6-4771-bc41-7b9bbd6e4a09" />
 
 ---
 
