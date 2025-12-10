@@ -36,7 +36,7 @@ Na garantia da qualidade, seguimos o ciclo **Red-Green-Refactor**. Começamos se
 Também aplicamos internamente o princípio **DRY**. Buscamos centralizar lógicas repetidas e reutilizar componentes, tanto no código da aplicação quanto nos passos dos testes automatizados. Isso manteve nossa base de código mais limpa, reduziu a complexidade e facilitou a manutenção do projeto ao evitar duplicações desnecessárias no meio dos PRs.
 
 ## Estado Final do Kanban do Projeto na Sprint 2
-<img width="1237" height="1008" alt="image" src="https://github.com/user-attachments/assets/37282570-954c-40ac-b438-e6d598953466" />
+<img width="1123" height="1002" alt="image" src="https://github.com/user-attachments/assets/247d93df-ee41-428c-9b11-24dbfe304975" />
 
 [Link público para o kanban](https://github.com/users/fornari03/projects/1)
 
