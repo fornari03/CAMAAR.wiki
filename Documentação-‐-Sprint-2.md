@@ -159,6 +159,45 @@ Cucumber:
 bundle exec cucumber features/autenticacao.feature
 ```
 
+## Sistema de Templates e Avaliações (Formulários)
+
+### **Owner:** João Magno Lourenço Soares
+
+
+2. Implementando templates com padrões (Feature: Templates)
+image
+
+Issues envolvidas: #102 #111 #112 Branches Envolvidas: feature/templates, feat/cadastrar-usuarios
+Desafio Técnico
+
+A edição de templates de questionário envolve adicionar alternativas dinamicamente (para perguntas Radio/Checkbox). O ciclo tradicional de Request/Response do Rails não lida bem com campos que "aparecem" apenas no frontend sem persistência intermediária ou manipulação complexa de parâmetros.
+Estratégia de Resolução e Testes
+
+    Natureza principal dos testes: Testes de Aceitação/Sistema BDD (Cucumber) e TDD (´RSpec´);
+    Implementação: O controller TemplateQuestionsController intercepta o parâmetro de commit (botão clicado). Se for "Adicionar Alternativa", ele adiciona uma string vazia ao array de conteúdo e salva sem validação (save(validate: false)), forçando um reload da página que renderiza o novo input.
+    Workaround nos Testes:
+        Em editar_templates_steps.rb, tivemos que lidar com o estado assíncrono do DOM. O teste verifica se o input existe; se não, clica no botão de adicionar e aguarda o reload implícito antes de tentar preencher o campo. Isso evita ElementNotFound errors comuns em SPAs ou forms dinâmicos.
+    Relacionamento entre Entidades:
+        Template 1..N TemplateQuestion (Questão).
+        TemplateQuestion armazena as alternativas como um array serializado ou JSON (campo content), simplificando a necessidade de uma tabela extra Alternativas para casos simples.
+
+3. Distribuição de Avaliações e Modelagem (Feature: Distribuição)
+image image
+
+Issues envolvidas: #103 #109 Branches Envolvidas: feat/distribuicao-avaliacoes
+Desafio Técnico
+
+Determinar quais usuários devem responder quais questionários baseando-se em suas matrículas em turmas, sem criar redundância de dados excessiva.
+Estratégia de Resolução e Testes
+
+    Natureza principal dos testes: BDD (Cucumber) focado em Regras de Negócio e TDD (´RSpec´);
+    Modelagem de Dados (Entidades):
+        Adotou-se o relacionamento Many-to-Many via tabela associativa entre Usuario e Turma:
+            Usuario 1..N Matricula
+            Turma 1..N Matricula
+            Logo, Usuario has_many Turmas through: :matriculas.
+        Foi explicitamente comentado no código ("JEITO ESCOLHIDO") para evitar o uso de has_and_belongs_to_many, permitindo que a tabela de junção (matriculas) tenha atributos próprios futuramente (como status da matrícula).
+
 ---
 
 ## GUI
