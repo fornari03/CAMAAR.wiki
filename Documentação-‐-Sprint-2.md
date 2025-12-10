@@ -38,6 +38,8 @@ Também aplicamos internamente o princípio **DRY**. Buscamos centralizar lógic
 ## Estado Final do Kanban do Projeto na Sprint 2
 <img width="1237" height="1008" alt="image" src="https://github.com/user-attachments/assets/37282570-954c-40ac-b438-e6d598953466" />
 
+[Link público para o kanban](https://github.com/users/fornari03/projects/1)
+
 Definimos os owners de cada issue, como pode ser visto na imagem.
 O conteúdo de cada PR foi dividido por feature em grande parte dos casos. No entanto, em outros casos foi adotada uma estratégia de uma branch aglutinar mais de uma issue. Isso se deve ao fato de, por algumas issues serem muito próximas - e devido ao curto prazo de entrega -, a implementação ser facilitada ao se trabalhar nelas em conjunto.
 
@@ -78,9 +80,7 @@ Rspec:
 bundle exec rspec spec/services/sigaa_importer_spec.rb
 ```
 
-### GUI
-<img width="800" height="416" alt="image" src="https://github.com/user-attachments/assets/52c6155b-03fe-49f9-9b0c-f89a79f67f13" />
-
+---
 
 ## Cadastro de Usuários
 
@@ -96,16 +96,11 @@ Implementação da funcionalidade de "cadastro" de usuários novos. O administra
 
 Cucumber:
 
-mock
+<img width="227" height="72" alt="image" src="https://github.com/user-attachments/assets/87b473e1-4bb7-402a-bd84-0b31a11be26c" />
 
-Rspec:
+Rspec: mesmo da anterior.
 
-mock
-
-### GUI
-
-mock
-
+---
 
 ## Sistema de Definição de Senha
 
@@ -120,15 +115,13 @@ Implementação do sistema de definição de senha para novos usuários. Após o
 ### **Cobertura de Testes:**
 Cucumber:
 
-mock 
+<img width="227" height="72" alt="image" src="https://github.com/user-attachments/assets/906017b0-bd91-4acd-8f08-6068568cb9ca" />
 
 Rspec:
 
-mock
+<img width="255" height="72" alt="image" src="https://github.com/user-attachments/assets/56324189-a69d-4e23-a112-fe58f753c21b" />
 
-## GUI
-
-mock
+---
 
 ## Sistema de Login
 
@@ -136,3 +129,6 @@ mock
 
 ### **Features Implementadas**
 - [#104](https://github.com/EngSwCIC/CAMAAR/issues/104)
+
+## GUI
+<img width="800" height="416" alt="image" src="https://github.com/user-attachments/assets/52c6155b-03fe-49f9-9b0c-f89a79f67f13" />
