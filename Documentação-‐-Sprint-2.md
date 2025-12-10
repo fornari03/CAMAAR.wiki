@@ -25,21 +25,29 @@ Responsável: Rodrigo Rafik
 
 Nos testes acima também estão inclusos os cenários bônus, que passaram.
 
-## Paradigmas
+## Desenvolvimento
 
-Para organizar o desenvolvimento, adotamos a estratégia de Vertical Slicing. Em vez de construir o sistema por camadas técnicas isoladas, tentamos implementar cada funcionalidade de ponta a ponta — do banco de dados até a interface visual. Isso permitiu que fossem entregues fatias completas e utilizáveis do sistema a cada etapa, facilitando a validação contínua do que estava sendo construído.
+Para organizar o desenvolvimento, tivemos como objetivos a adoção de alguns métodos e paradigmas para seguir melhores práticas e alcançar um resultado mais desejável.
 
-Na garantia da qualidade, seguimos o ciclo Red-Green-Refactor. Começamos sempre escrevendo testes que falhavam (Red), implementávamos apenas o código necessário para fazê-los passar (Green) e, em seguida, melhorávamos a estrutura do código (Refactor). Essa disciplina guiou nosso design e garantiu que as funcionalidades já nascessem testadas.
+Primeiramente, tentamos adotar a estratégia de **Vertical Slicing**. Em vez de construir o sistema por camadas técnicas isoladas, tentamos implementar cada funcionalidade de ponta a ponta — do banco de dados até a interface visual. Isso permitiu que fossem entregues fatias completas e utilizáveis do sistema a cada etapa, facilitando a validação contínua do que estava sendo construído.
 
-Também aplicamos internamente o princípio DRY. Buscamos centralizar lógicas repetidas e reutilizar componentes, tanto no código da aplicação quanto nos passos dos testes automatizados. Isso manteve nossa base de código mais limpa, reduziu a complexidade e facilitou a manutenção do projeto ao evitar duplicações desnecessárias no meio dos PRs.
+Na garantia da qualidade, seguimos o ciclo **Red-Green-Refactor**. Começamos sempre escrevendo testes que falhavam (Red), implementávamos apenas o código necessário para fazê-los passar (Green) e, em seguida, melhorávamos a estrutura do código (Refactor). Essa disciplina guiou nosso design e garantiu que as funcionalidades já nascessem testadas. No entanto, ainda há muito a se melhorar no aspecto de cobertura de refacoring.
 
-## Kanban e divisão de issues em cada feature
+Também aplicamos internamente o princípio **DRY**. Buscamos centralizar lógicas repetidas e reutilizar componentes, tanto no código da aplicação quanto nos passos dos testes automatizados. Isso manteve nossa base de código mais limpa, reduziu a complexidade e facilitou a manutenção do projeto ao evitar duplicações desnecessárias no meio dos PRs.
+
+## Estado Final do Kanban do Projeto na Sprint 2
 <img width="1237" height="1008" alt="image" src="https://github.com/user-attachments/assets/37282570-954c-40ac-b438-e6d598953466" />
 
 Definimos os owners de cada issue, como pode ser visto na imagem.
-O conteúdo de cada PR foi dividido por feature em grande parte dos casos, então uma branch aglutinou mais de uma issue. Isso se deve ao fato de, por algumas issues serem muito próximas, executar o teste manual da aplicação muitas vezes não fazia sentido de ser feito uma issue por vez.
+O conteúdo de cada PR foi dividido por feature em grande parte dos casos. No entanto, em outros casos foi adotada uma estratégia de uma branch aglutinar mais de uma issue. Isso se deve ao fato de, por algumas issues serem muito próximas - e devido ao curto prazo de entrega -, a implementação ser facilitada ao se trabalhar nelas em conjunto.
 
-As features juntaram issues da seguinte forma:
+Nossa ideia para o uso do kanban nas 4 colunas (Backlog, Doing, Done, Accepted) foi a seguinte:
+- **Backlog:** Issues que ainda não foram iniciadas.
+- **Doing:** Issues que estão em desenvolvimento ativo.
+- **Done:** Issues que foram implementadas e estão aguardando revisão ou testes finais.
+- **Accepted:** Issues que foram revisadas, testadas e aprovadas para integração ao código principal.
+
+# Análise das Features Desenvolvidas
 
 ## 1. Gestão de estado do usuário e autenticação (Feature: Login)
 <img width="251" height="80" alt="image" src="https://github.com/user-attachments/assets/b71011af-3221-478f-992a-e891464fba1e" />
