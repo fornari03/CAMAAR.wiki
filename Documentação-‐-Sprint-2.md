@@ -1,6 +1,6 @@
 # Documentação Sprint 2
 
-Este documento detalha as decisões de engenharia, estratégias de testes e modelagem de dados adotadas para resolver os problemas da Sprint 2.
+Este documento detalha as decisões de engenharia, estratégias de testes e modelagem de dados adotadas para resolver os problemas da Sprint 2. Essa Sprint focou na implementaçãp das funcionalidades desejadas para a aplicação, bem como nos testes `Cucumber` e `rspec`, por meio de um desenvolvimento orientado a testes - **TDD**.
 
 ## Integrantes
 
@@ -17,7 +17,7 @@ Responsável: João Magno
 ### Product Owner
 Responsável: Rodrigo Rafik
 
-## Resultados gerais
+## Resultados Gerais dos Testes
 <img width="666" height="75" alt="image" src="https://github.com/user-attachments/assets/70900799-c25a-4d8f-99fc-9275208d1c23" />
 
 
