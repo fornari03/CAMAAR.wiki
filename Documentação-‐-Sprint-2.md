@@ -18,10 +18,9 @@ Responsável: João Magno
 Responsável: Rodrigo Rafik
 
 ## Resultados Gerais dos Testes
-<img width="666" height="75" alt="image" src="https://github.com/user-attachments/assets/70900799-c25a-4d8f-99fc-9275208d1c23" />
+<img width="724" height="92" alt="image" src="https://github.com/user-attachments/assets/5f1b7b7f-49be-48c8-84b3-254abcdd1117" />
 
-
-<img width="546" height="67" alt="image" src="https://github.com/user-attachments/assets/5e3cd05c-59ab-479b-b0bd-512e2ff1b5a0" />
+<img width="607" height="80" alt="image" src="https://github.com/user-attachments/assets/4a9c1f00-abb2-4e8a-a78d-02ced0cd2c0e" />
 
 Nos testes acima também estão inclusos os cenários bônus, que passaram.
 
