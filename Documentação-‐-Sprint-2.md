@@ -122,7 +122,7 @@ bundle exec rspec spec/services/sigaa_importer_spec.rb
 ### **Owner:** Guilherme Fornari
 
 ### **Features Implementadas**
-- [#100](https://github.com/EngSwCIC/CAMAAR/issues/100)
+- [#105](https://github.com/EngSwCIC/CAMAAR/issues/105)
 - [#107](https://github.com/EngSwCIC/CAMAAR/issues/107)
 
 ### **Descrição**
