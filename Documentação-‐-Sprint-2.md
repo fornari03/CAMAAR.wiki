@@ -18,11 +18,17 @@ Responsável: João Magno
 Responsável: Rodrigo Rafik
 
 ## Resultados Gerais dos Testes
-<img width="724" height="92" alt="image" src="https://github.com/user-attachments/assets/5f1b7b7f-49be-48c8-84b3-254abcdd1117" />
+Todos os testes `Cucumber` (incluindo as issues bônus e features não implementadas pelo grupo):
 
-<img width="607" height="80" alt="image" src="https://github.com/user-attachments/assets/4a9c1f00-abb2-4e8a-a78d-02ced0cd2c0e" />
+<img width="639" height="66" alt="image" src="https://github.com/user-attachments/assets/caecffa2-7782-47ee-9a53-100b4a16027b" />
 
-Nos testes acima também estão inclusos os cenários bônus, que passaram.
+Todos os testes `Cucumber` de branches `Approved`:
+
+<img width="234" height="77" alt="image" src="https://github.com/user-attachments/assets/eb609b17-3b61-439f-ace5-bede5543fbe9" />
+
+Todos os testes `rspec`:
+
+<img width="689" height="77" alt="image" src="https://github.com/user-attachments/assets/80fec9c7-e6f8-42c7-83d7-554d3ddbfe3c" />
 
 ## Desenvolvimento
 
@@ -35,7 +41,7 @@ Na garantia da qualidade, seguimos o ciclo **Red-Green-Refactor**. Começamos se
 Também aplicamos internamente o princípio **DRY**. Buscamos centralizar lógicas repetidas e reutilizar componentes, tanto no código da aplicação quanto nos passos dos testes automatizados. Isso manteve nossa base de código mais limpa, reduziu a complexidade e facilitou a manutenção do projeto ao evitar duplicações desnecessárias no meio dos PRs.
 
 ## Estado Final do Kanban do Projeto na Sprint 2
-<img width="1123" height="1002" alt="image" src="https://github.com/user-attachments/assets/247d93df-ee41-428c-9b11-24dbfe304975" />
+<img width="870" height="961" alt="image" src="https://github.com/user-attachments/assets/a363d48f-a9fb-4465-a44e-54aaf2ecb6a5" />
 
 [Link público para o kanban](https://github.com/users/fornari03/projects/1)
 
