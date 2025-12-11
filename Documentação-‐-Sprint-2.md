@@ -54,7 +54,7 @@ Nossa ideia para o uso do kanban nas 4 colunas (Backlog, Doing, Done, Accepted) 
 - **Done:** Issues que foram implementadas e estão aguardando revisão ou testes finais.
 - **Accepted:** Issues que foram revisadas, testadas e aprovadas para integração ao código principal.
 
-Por exemplo, a feature de `redefinir senha` foi implementada, mas não foi devidamente testada pelo PO a tempo de ser integrada à branch principal da Sprint e, portanto, não configura como `Accepted`.
+Por exemplo, as features em `Done` foram implementadas, mas não foram rigorosamente testadas na aplicação pelo PO e/ou não contam com total cobertura de testes. Dessa forma, não configuram como `Accepted`.
 
 # Análise das Funcionalidades Desenvolvidas
 
@@ -117,31 +117,33 @@ bundle exec rspec spec/services/sigaa_importer_spec.rb
 
 ---
 
-## Sistema de Definição de Senha
+## Sistemas de Definição e Redefinição de Senha
 
 ### **Owner:** Guilherme Fornari
 
 ### **Features Implementadas**
 - [#100](https://github.com/EngSwCIC/CAMAAR/issues/100)
+- [#107](https://github.com/EngSwCIC/CAMAAR/issues/107)
 
 ### **Descrição**
-Implementação do sistema de definição de senha para novos usuários. Após o pré-cadastro via importação do SIGAA, os usuários recebem um email com um link para definir sua senha. O usuário será redirecionado para uma página onde poderá criar uma nova senha. Após a definição da senha, o usuário poderá acessar o sistema normalmente, depois de fazer login.
+- Implementação do sistema de definição de senha para novos usuários. Após o pré-cadastro via importação do SIGAA, os usuários recebem um email com um link para definir sua senha. O usuário será redirecionado para uma página onde poderá criar uma nova senha. Após a definição da senha, o usuário poderá acessar o sistema normalmente, depois de fazer login.
+- Implementação do sistema de redefinição de senha, onde o usuário pode clicar num botão na tela de login de "Esqueci minha senha". Ele receberá um email simulado com o link para a página de redefinição de senha. Após redefini-la, sua senha é atualizada no banco de dados e o usuário é redirecionado para a página de login.
 
 ### **Cobertura de Testes:**
 Cucumber:
 
-<img width="227" height="72" alt="image" src="https://github.com/user-attachments/assets/906017b0-bd91-4acd-8f08-6068568cb9ca" />
+<img width="225" height="71" alt="image" src="https://github.com/user-attachments/assets/38196c5a-61e0-4dd2-b993-c00555ca89be" />
 
 ```shell
-bundle exec cucumber features/definir_senha_usuario.feature
+bundle exec cucumber features/definir_senha_usuario.feature features/redefinir_senha_usuario.feature
 ```
 
 Rspec:
 
-<img width="255" height="72" alt="image" src="https://github.com/user-attachments/assets/56324189-a69d-4e23-a112-fe58f753c21b" />
+<img width="250" height="71" alt="image" src="https://github.com/user-attachments/assets/6768f8a8-8376-4cab-81ba-ce928e0ec672" />
 
 ```shell
-bundle exec rspec spec/requests/definir_senha_spec.rb
+bundle exec rspec spec/requests/definir_senha_spec.rb spec/requests/redefinicao_senha_spec.rb
 ```
 
 ---
@@ -159,7 +161,7 @@ Implementação do sistema de login básico para usuários autenticados. Usuári
 ### **Cobertura de Testes:**
 Cucumber:
 
-<img width="514" height="72" alt="image" src="https://github.com/user-attachments/assets/746e70c3-6f25-4637-ab5f-c3314bdfd8ad" />
+<img width="214" height="71" alt="image" src="https://github.com/user-attachments/assets/89f560e0-261d-49c7-9cc1-0ff49d2e9607" />
 
 ```shell
 bundle exec cucumber features/autenticacao.feature
