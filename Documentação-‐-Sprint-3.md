@@ -1,1 +1,99 @@
-nada ainda
+Este documento detalha as atividades realizadas na Sprint 3, cujo foco principal foi a **Garantia da Qualidade de Software**. Diferente da sprint anterior, voltada para a implementação de funcionalidades, esta etapa concentrou-se na refatoração massiva do código, documentação técnica e ampliação da cobertura de testes unitários e de integração.
+
+## Integrantes
+
+- Guilherme Fornari - 221017023
+- João Magno - 232038077
+- Pedro Conti - 221039245
+- Rodrigo Rafik - 232009502
+
+## Papéis no Scrum
+
+### Scrum Master
+Responsável: João Magno
+
+### Product Owner
+Responsável: Guilherme Fornari
+
+## Metodologia e Impacto da Sprint 2
+
+O sucesso e a fluidez desta Sprint 3 foram diretamente impulsionados pelas decisões arquiteturais e metodológicas adotadas na Sprint 2.
+
+A adesão rigorosa ao **TDD (Test Driven Development)** e ao ciclo **Red-Green-Refactor** durante o desenvolvimento das features garantiu que, ao iniciarmos a refatoração pesada nesta sprint, tivéssemos uma rede de segurança confiável. Pudemos alterar a estrutura interna do código com a certeza de que as regras de negócio permaneceriam intactas.
+
+Além disso, a aplicação prévia do princípio **DRY (Don't Repeat Yourself)** facilitou a localização de "code smells". Como a lógica já estava razoavelmente centralizada, a refatoração focou mais na redução da complexidade ciclomática e na melhoria da legibilidade do que na correção de duplicações estruturais graves.
+
+---
+
+# 1. Refatoração e Qualidade de Código (ABC Score)
+
+Um dos principais objetivos desta sprint foi reduzir a complexidade do código fonte, utilizando métricas estáticas de análise.
+
+### Abordagem em `app/` e `features/`
+Realizamos uma varredura completa nos diretórios `app/` (Controllers, Models, Services) e `features/step_definitions/`.
+- **Meta:** Manter o **ABC Score < 20**.
+- **Ação:** Métodos longos foram quebrados em métodos auxiliares privados e lógicas condicionais complexas foram simplificadas ou extraídas.
+- **Resultado:** O código tornou-se mais modular, legível e fácil de manter.
+
+### A Exceção da pasta `spec/`
+Optamos deliberadamente por **não aplicar a restrição rigorosa de ABC Score < 20 na pasta `spec/`**.
+
+**Justificativa:**
+A natureza de um teste automatizado é ser descritivo e linear. Um teste deve contar uma história clara: *Setup (Contexto) -> Action (Ação) -> Assertion (Verificação)*.
+Tentar reduzir artificialmente o ABC Score em arquivos de teste frequentemente leva a uma abstração excessiva (ex: criar dezenas de `let` ou métodos auxiliares obscuros apenas para diminuir o tamanho do bloco `it`). Isso prejudica a "Cognitive Load" de quem lê o teste, obrigando o desenvolvedor a saltar entre várias definições para entender o que está sendo testado.
+Portanto, priorizamos a **clareza e a completude do cenário de teste** em detrimento de métricas sintéticas de complexidade nessa camada específica.
+
+---
+
+# 2. Estratégias de Testes e Cobertura
+
+Nesta sprint, solidificamos a confiabilidade da aplicação através de testes em múltiplas camadas.
+
+### Adaptações nos Arquivos `.feature`
+Realizamos duas alterações pontuais em arquivos `.feature` (Cucumber) preexistentes.
+**Justificativa:** Essas mudanças foram estritamente necessárias para refletir refinamentos nas regras de negócio e correções de fluxo que foram identificadas durante a fase de refatoração. O comportamento esperado do sistema foi ajustado para melhor atender aos requisitos do usuário, exigindo a atualização dos cenários de aceitação.
+
+### Request Specs vs. Controller Specs
+Na camada de testes de unidade/integração do RSpec, priorizamos a escrita de **Request Specs** ao invés de Controller Specs.
+**Justificativa:** Segundo as diretrizes modernas da comunidade Rails (e da própria equipe do RSpec), Controller Specs são considerados obsoletos (soft deprecated). Request Specs testam a pilha completa da requisição (incluindo rotas e middlewares), oferecendo uma simulação mais fiel da interação real da API/Aplicação, garantindo maior confiança na integração entre as camadas.
+
+### Resultados Gerais
+
+Abaixo apresentamos os relatórios finais de qualidade e cobertura gerados pelas ferramentas de CI/CD local.
+
+#### A. Cucumber (Testes de Aceitação)
+Todos os cenários descritos nas features estão passando, garantindo que o comportamento do sistema sob a ótica do usuário está preservado.
+
+[INSIRA IMAGEM DOS RESULTADOS DO CUCUMBER AQUI]
+
+#### B. RSpec (Testes de Unidade e Integração)
+Expandimos significativamente a cobertura de testes unitários, focando em models, services e requests.
+
+[INSIRA IMAGEM DOS RESULTADOS DO RSPEC AQUI]
+
+#### C. SimpleCov (Cobertura de Código)
+Alcançamos uma alta taxa de cobertura de código, assegurando que a grande maioria das linhas lógicas da aplicação é exercitada pelos testes.
+
+[INSIRA IMAGEM DO RELATÓRIO DO SIMPLECOV AQUI - EX: "98% Covered"]
+
+#### D. RubyCritic (Qualidade e Complexidade)
+O relatório do RubyCritic demonstra a eficácia da nossa refatoração, com a maioria dos arquivos classificados com notas altas (A/B) e baixa complexidade (exceto arquivos de configuração ou specs, conforme justificado).
+
+[INSIRA IMAGEM DO DASHBOARD DO RUBYCRITIC AQUI]
+
+---
+
+# 3. Documentação Técnica
+
+Paralelamente à refatoração, investimos na documentação do código fonte.
+- **Comentários Explicativos:** Adicionados em métodos complexos ou regras de negócio críticas, explicando o *porquê* da decisão lógica, e não apenas *o que* o código faz.
+- **Padronização:** Revisão dos nomes de métodos e variáveis para garantir que o código seja auto-documentável (Self-documenting code).
+- **Wiki:** Atualização desta Wiki para refletir o estado atual do projeto e as decisões de engenharia tomadas.
+
+---
+
+## Estado Final do Kanban na Sprint 3
+
+[IMAGEM DO KANBAN FINAL DA SPRINT 3 AQUI]
+
+[[Link público para o kanban](https://github.com/users/fornari03/projects/1)](https://github.com/users/fornari03/projects/1)
