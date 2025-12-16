@@ -60,7 +60,7 @@ O relatório do RubyCritic demonstra a eficácia da nossa refatoração, com a m
 
 Abaixo, uma imagem do dashboard do RubyCritic para a pasta `app/`:
 
-<img width="1836" height="885" alt="image" src="https://github.com/user-attachments/assets/8f229597-f65b-40a7-871d-99176c281b9d" />
+<img width="1400" height="700" alt="image" src="https://github.com/user-attachments/assets/8f229597-f65b-40a7-871d-99176c281b9d" />
 
 # **COMPARAR COM SPRINT 2**
 
@@ -73,7 +73,9 @@ Nesta sprint, solidificamos a confiabilidade da aplicação através de testes e
 ### Adaptações nos Arquivos `.feature`
 Sabemos da restrição das orientaçẽos de não tocar mais nos `.feature`. No entanto, realizamos duas alterações pontuais em arquivos `.feature` (Cucumber) preexistentes.
 
-# **COLOCAR DOIS CASOS DO .FEATURE QUE FORAM ALTERADOS**
+- **Padronização de Mensagens:** Ajuste em `criar_formulario.feature` para esperar as mesmas mensagens de feedback já definidas em `distribuicao_avaliacoes.feature`, resolvendo um conflito lógico impossível de ser resolvido se não fosse alterado o arquivo.
+- **Nome de Arquivo:** Atualização em `gerar_relatorio.feature` para validar o nome sanitizado do arquivo CSV gerado pelo sistema.
+
 
 ### Request Specs vs. Controller Specs
 Na camada de testes de unidade/integração do RSpec, priorizamos a escrita de **Request Specs** ao invés de Controller Specs.
