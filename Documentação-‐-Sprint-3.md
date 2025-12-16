@@ -39,7 +39,7 @@ O grupo implementou todas as features obrigatórias e mais uma bônus (`redefini
 Um dos principais objetivos desta sprint foi reduzir a complexidade do código fonte, utilizando métricas estáticas de análise.
 
 ### Abordagem em `app/` e `features/`
-Realizamos uma varredura completa nos diretórios `app/` (Controllers, Models, Services) e `features/step_definitions/`.
+Realizamos uma varredura completa nos diretórios `app/` (Controllers, Models, Services) e `features/`.
 - **Meta:** Manter o **ABC Score < 20**.
 - **Ação:** Métodos longos foram quebrados em métodos auxiliares privados e lógicas condicionais complexas foram simplificadas ou extraídas.
 - **Resultado:** O código tornou-se mais modular, legível e fácil de manter.
@@ -52,7 +52,17 @@ A natureza de um teste automatizado é ser descritivo e linear. Um teste deve co
 Tentar reduzir artificialmente o ABC Score em arquivos de teste frequentemente leva a uma abstração excessiva (ex: criar dezenas de `let` ou métodos auxiliares obscuros apenas para diminuir o tamanho do bloco `it`). Isso prejudica a "Cognitive Load" de quem lê o teste, obrigando o desenvolvedor a saltar entre várias definições para entender o que está sendo testado.
 Portanto, priorizamos a **clareza e a completude do cenário de teste** em detrimento de métricas sintéticas de complexidade nessa camada específica.
 
-# TABELA COM COMPARAÇÕES DOS REFACS
+# **TABELA COM COMPARAÇÕES DOS REFACS (métodos e rubycritic)**
+
+
+### RubyCritic
+O relatório do RubyCritic demonstra a eficácia da nossa refatoração, com a maioria dos arquivos classificados com notas altas (A/B) e baixa complexidade (exceto arquivos de configuração ou specs, conforme justificado).
+
+Abaixo, uma imagem do dashboard do RubyCritic para a pasta `app/`:
+
+<img width="1836" height="885" alt="image" src="https://github.com/user-attachments/assets/8f229597-f65b-40a7-871d-99176c281b9d" />
+
+# **COMPARAR COM SPRINT 2**
 
 ---
 
@@ -61,8 +71,9 @@ Portanto, priorizamos a **clareza e a completude do cenário de teste** em detri
 Nesta sprint, solidificamos a confiabilidade da aplicação através de testes em múltiplas camadas.
 
 ### Adaptações nos Arquivos `.feature`
-Realizamos duas alterações pontuais em arquivos `.feature` (Cucumber) preexistentes.
-**Justificativa:** Essas mudanças foram estritamente necessárias para refletir refinamentos nas regras de negócio e correções de fluxo que foram identificadas durante a fase de refatoração. O comportamento esperado do sistema foi ajustado para melhor atender aos requisitos do usuário, exigindo a atualização dos cenários de aceitação.
+Sabemos da restrição das orientaçẽos de não tocar mais nos `.feature`. No entanto, realizamos duas alterações pontuais em arquivos `.feature` (Cucumber) preexistentes.
+
+# **COLOCAR DOIS CASOS DO .FEATURE QUE FORAM ALTERADOS**
 
 ### Request Specs vs. Controller Specs
 Na camada de testes de unidade/integração do RSpec, priorizamos a escrita de **Request Specs** ao invés de Controller Specs.
@@ -70,45 +81,35 @@ Na camada de testes de unidade/integração do RSpec, priorizamos a escrita de *
 
 ### Resultados Gerais
 
-Abaixo apresentamos os relatórios finais de qualidade e cobertura gerados pelas ferramentas de CI/CD local.
+Abaixo apresentamos os relatórios finais de qualidade e cobertura gerados pelas ferramentas.
 
-#### A. Cucumber (Testes de Aceitação)
-Todos os cenários descritos nas features estão passando, garantindo que o comportamento do sistema sob a ótica do usuário está preservado.
+#### A. Cucumber
+Todos os cenários descritos nas features implementadas estão passando, garantindo que o comportamento do sistema sob a ótica do usuário está preservado.
 
-[INSIRA IMAGEM DOS RESULTADOS DO CUCUMBER AQUI]
+<img width="299" height="81" alt="image" src="https://github.com/user-attachments/assets/41e62dc6-1b7a-4995-9a36-9bab16743f17" />
 
 
 ```
 bundle exec cucumber features/form_template_creation.feature features/criar_template.feature features/painel_pendencias.feature features/editar_templates.feature features/edit_and_delete_templates.feature features/visualiza_templates.feature features/atualizar_dados_sigaa.feature features/importar_dados_sigaa.feature features/cadastrar_usuarios.feature features/responder_formulario.feature features/visualizar_result.feature features/definir_senha_usuario.feature features/redefinir_senha_usuario.feature features/autenticacao.feature features/criar_formulario.feature features/distribuicao_avaliacoes.feature features/visualizar_form.feature features/gerar_relatorio.feature
 ```
+# **COMPARAR COM SPRINT 2**
 
 
-<img width="299" height="81" alt="image" src="https://github.com/user-attachments/assets/41e62dc6-1b7a-4995-9a36-9bab16743f17" />
+#### B. RSpec
+Expandimos significativamente a cobertura de testes unitários, focando em models, services, requests e controllers.
 
-
-
-#### B. RSpec (Testes de Unidade e Integração)
-Expandimos significativamente a cobertura de testes unitários, focando em models, services e requests.
-
-[INSIRA IMAGEM DOS RESULTADOS DO RSPEC AQUI]
-
+Abaixo, vemos que todos os 140 testes implementados passaram com sucesso.
 
 <img width="453" height="175" alt="image" src="https://github.com/user-attachments/assets/6dd1de86-ae54-42e8-80ce-d20ce40d589e" />
 
+# **COMPARAR COM SPRINT 2**
 
-#### C. SimpleCov (Cobertura de Código)
-Alcançamos uma alta taxa de cobertura de código, assegurando que a grande maioria das linhas lógicas da aplicação é exercitada pelos testes.
+#### C. SimpleCov
+Como podemos ver na imagem da sub-seção anterior de `RSpec`, alcançamos uma taxa perfeita de cobertura de código, assegurando que a totalidade das linhas lógicas da aplicação é exercitada pelos testes.
 
-[INSIRA IMAGEM DO RELATÓRIO DO SIMPLECOV AQUI - EX: "98% Covered"]
+<img width="1376" height="962" alt="image" src="https://github.com/user-attachments/assets/a950baf1-f477-4ebf-ad2c-d912bf893cea" />
 
-
-<img width="453" height="175" alt="image" src="https://github.com/user-attachments/assets/6c275374-1dc7-485a-b52a-d1865091decd" />
-
-
-#### D. RubyCritic (Qualidade e Complexidade)
-O relatório do RubyCritic demonstra a eficácia da nossa refatoração, com a maioria dos arquivos classificados com notas altas (A/B) e baixa complexidade (exceto arquivos de configuração ou specs, conforme justificado).
-
-[INSIRA IMAGEM DO DASHBOARD DO RUBYCRITIC AQUI]
+# **COMPARAR COM SPRINT 2**
 
 ---
 
@@ -153,16 +154,6 @@ Aqui a documentação é dupla:
         - **Retorno:** O que é devolvido.
         - **Efeitos Colaterais:** Se altera banco de dados, sessão ou UI.
     - **Cobertura:** A cobertura de documentação verificável em `features/` ultrapassa **97%**, garantindo que a infraestrutura de testes seja tão bem compreendida quanto o código de produção.
-
-Para verificar o resultado da documentação e garantir que nada foi quebrado:
-
-Rodar a suíte de testes:
-Certifique-se de que a documentação não interferiu na execução dos testes.
-
-```
-bundle exec rspec
-bundle exec cucumber
-```
 
 
 Verificar a geração de documentação (RDoc):
