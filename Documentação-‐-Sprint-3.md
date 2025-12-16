@@ -81,7 +81,24 @@ Abaixo, uma imagem do dashboard do RubyCritic para a pasta `app/`:
 
 <img width="1400" height="700" alt="image" src="https://github.com/user-attachments/assets/8f229597-f65b-40a7-871d-99176c281b9d" />
 
-# **TABELA COM COMPARAÇÕES DOS REFACS (métodos e rubycritic)**
+A seguir, os 5 métodos com maior complexidade ABC de `app/` e `features/` nas sprints 3 e 2, respectivamente:
+
+Sprint 3:
+
+<img width="400" height="150" alt="image" src="https://github.com/user-attachments/assets/725b4655-439f-4a3c-bae9-7d4ab29ae323" />
+
+
+<img width="400" height="206" alt="image" src="https://github.com/user-attachments/assets/196bce89-5c87-4231-8fab-4958b74b3ffd" />
+
+Sprint 2:
+
+<img width="400" height="150" alt="image" src="https://github.com/user-attachments/assets/db106b4a-da09-45e8-a291-a94ef5ef242b" />
+
+
+<img width="400" height="223" alt="image" src="https://github.com/user-attachments/assets/53dd3d0a-8d42-4658-bed5-49da61918276" />
+
+
+Percebemos que, apesar de aumentar um pouco a complexidade geral das pastas e arquivos, as complexidades dos métodos em si reduziram drasticamente, de acordo com o que foi proposto nas orientações do trabalho.
 
 ---
 
