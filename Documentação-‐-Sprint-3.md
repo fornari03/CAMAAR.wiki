@@ -90,6 +90,32 @@ Paralelamente à refatoração, investimos na documentação do código fonte.
 - **Padronização:** Revisão dos nomes de métodos e variáveis para garantir que o código seja auto-documentável (Self-documenting code).
 - **Wiki:** Atualização desta Wiki para refletir o estado atual do projeto e as decisões de engenharia tomadas.
 
+### Padrão Utilizado (RDoc)
+
+Adotamos o padrão **RDoc** para documentar classes, módulos, métodos e testes. A escolha do RDoc se deve à sua integração nativa com o ecossistema Ruby e à capacidade de gerar documentação HTML navegável.
+
+### Estratégia de Documentação
+
+A documentação foi dividida em duas grandes frentes:
+
+#### 1. Specs (`spec/`)
+Embora ferramentas de documentação estática (como o próprio RDoc) não processem blocos DSL do RSpec (como `describe`, `it`) como "códigos documentáveis" para fins de cálculo de cobertura, nós aplicamos manualmente o padrão de comentários RDoc em todos os arquivos onde houve implementação manual (excluindo os que tiveram geração automática de código por meio das ferramentas do rails e das gems).
+- **Objetivo:** Garantir que qualquer desenvolvedor que abra um arquivo de teste entenda imediatamente:
+    - O contexto do teste (`describe "GET #index"`).
+    - O cenário específico (`it "retorna sucesso"`).
+    - As pré-condições necessárias (`let`, `before`).
+
+#### 2. Cucumber Features (`features/`)
+Aqui a documentação é dupla:
+- **Cenários (.feature):** Documentados na própria sintaxe Gherkin, servindo como documentação viva de requisitos.
+- **Camada de Suporte (Ruby):** Documentamos tecnicamente os arquivos em `features/support/` e `features/step_definitions/`.
+    - **Helpers:** Cada método auxiliar recebeu comentários detalhando:
+        - **Descrição:** O propósito do helper.
+        - **Args:** Tipos e significados dos parâmetros.
+        - **Retorno:** O que é devolvido.
+        - **Efeitos Colaterais:** Se altera banco de dados, sessão ou UI.
+    - **Cobertura:** A cobertura de documentação verificável em `features/` ultrapassa **97%**, garantindo que a infraestrutura de testes seja tão bem compreendida quanto o código de produção.
+
 ---
 
 ## Estado Final do Kanban na Sprint 3
