@@ -116,6 +116,37 @@ Aqui a documentação é dupla:
         - **Efeitos Colaterais:** Se altera banco de dados, sessão ou UI.
     - **Cobertura:** A cobertura de documentação verificável em `features/` ultrapassa **97%**, garantindo que a infraestrutura de testes seja tão bem compreendida quanto o código de produção.
 
+Para verificar o resultado da documentação e garantir que nada foi quebrado:
+
+Rodar a suíte de testes:
+Certifique-se de que a documentação não interferiu na execução dos testes.
+
+```
+bundle exec rspec
+bundle exec cucumber
+```
+
+
+Verificar a geração de documentação (RDoc):
+Gere a documentação localmente para visualizar o resultado e verificar a cobertura (especialmente em features/).
+
+
+```
+# Para verificar cobertura de features (esperado ~97%+)
+rdoc features
+
+# Para verificar cobertura de specs (esperado 0% pois são scripts, mas os comentários estão lá para leitura humana)
+rdoc spec
+
+# Para verificar cobertura de app (100% esperado)
+rdoc app
+```
+
+
+Inspeção Visual:
+Abra qualquer arquivo em spec/models/ ou features/support/ para validar a clareza e padronização dos comentários adicionados.
+
+
 ---
 
 ## Estado Final do Kanban na Sprint 3
