@@ -66,15 +66,33 @@ Todos os cenários descritos nas features estão passando, garantindo que o comp
 
 [INSIRA IMAGEM DOS RESULTADOS DO CUCUMBER AQUI]
 
+
+```
+bundle exec cucumber features/form_template_creation.feature features/criar_template.feature features/painel_pendencias.feature features/editar_templates.feature features/edit_and_delete_templates.feature features/visualiza_templates.feature features/atualizar_dados_sigaa.feature features/importar_dados_sigaa.feature features/cadastrar_usuarios.feature features/responder_formulario.feature features/visualizar_result.feature features/definir_senha_usuario.feature features/redefinir_senha_usuario.feature features/autenticacao.feature features/criar_formulario.feature features/distribuicao_avaliacoes.feature features/visualizar_form.feature features/gerar_relatorio.feature
+```
+
+
+<img width="299" height="81" alt="image" src="https://github.com/user-attachments/assets/41e62dc6-1b7a-4995-9a36-9bab16743f17" />
+
+
+
 #### B. RSpec (Testes de Unidade e Integração)
 Expandimos significativamente a cobertura de testes unitários, focando em models, services e requests.
 
 [INSIRA IMAGEM DOS RESULTADOS DO RSPEC AQUI]
 
+
+<img width="453" height="175" alt="image" src="https://github.com/user-attachments/assets/6dd1de86-ae54-42e8-80ce-d20ce40d589e" />
+
+
 #### C. SimpleCov (Cobertura de Código)
 Alcançamos uma alta taxa de cobertura de código, assegurando que a grande maioria das linhas lógicas da aplicação é exercitada pelos testes.
 
 [INSIRA IMAGEM DO RELATÓRIO DO SIMPLECOV AQUI - EX: "98% Covered"]
+
+
+<img width="453" height="175" alt="image" src="https://github.com/user-attachments/assets/6c275374-1dc7-485a-b52a-d1865091decd" />
+
 
 #### D. RubyCritic (Qualidade e Complexidade)
 O relatório do RubyCritic demonstra a eficácia da nossa refatoração, com a maioria dos arquivos classificados com notas altas (A/B) e baixa complexidade (exceto arquivos de configuração ou specs, conforme justificado).
