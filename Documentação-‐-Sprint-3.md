@@ -85,16 +85,25 @@ O relatório do RubyCritic demonstra a eficácia da nossa refatoração, com a m
 
 # 3. Documentação Técnica
 
-Paralelamente à refatoração, investimos na documentação do código fonte.
+Paralelamente à refatoração, fizemos documentação do código fonte.
 - **Comentários Explicativos:** Adicionados em métodos complexos ou regras de negócio críticas, explicando o *porquê* da decisão lógica, e não apenas *o que* o código faz.
 - **Padronização:** Revisão dos nomes de métodos e variáveis para garantir que o código seja auto-documentável (Self-documenting code).
 - **Wiki:** Atualização desta Wiki para refletir o estado atual do projeto e as decisões de engenharia tomadas.
 
 ### Padrão Utilizado (RDoc)
 
-Adotamos o padrão **RDoc** para documentar classes, módulos, métodos e testes. A escolha do RDoc se deve à sua integração nativa com o ecossistema Ruby e à capacidade de gerar documentação HTML navegável.
+Adotamos o padrão **RDoc** para documentar classes, módulos, métodos e testes. A escolha do RDoc foi orientação do trabalho, e se deve à sua integração nativa com o ecossistema Ruby e à capacidade de gerar a documentação em HTML navegável.
 
 ### Estratégia de Documentação
+
+#### Padronização Semântica
+
+Adoção rigorosa do formato RDoc:
+- Descrição: O que o método/teste faz.
+- Argumentos: Tipos e significados dos parâmetros (para helpers).
+- Retorno: Tipo de dado retornado (para helpers).
+- Efeitos Colaterais: Alterações de estado ou IO.
+
 
 A documentação foi dividida em duas grandes frentes:
 
