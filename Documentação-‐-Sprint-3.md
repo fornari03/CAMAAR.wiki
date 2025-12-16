@@ -239,10 +239,10 @@ O email na aplicação é simulado, de forma que abre uma aba no navegador com o
 
 ### Algumas Snapshots
 
-<img width="1849" height="906" alt="image" src="https://github.com/user-attachments/assets/f5034552-907e-4197-8f7f-3185433df5cb" />
+<img width="800" height="416" alt="image" src="https://github.com/user-attachments/assets/f5034552-907e-4197-8f7f-3185433df5cb" />
 
-<img width="1849" height="906" alt="image" src="https://github.com/user-attachments/assets/7f9f1278-2428-4175-98e2-11d2912c2c66" />
+<img width="800" height="416" alt="image" src="https://github.com/user-attachments/assets/7f9f1278-2428-4175-98e2-11d2912c2c66" />
 
-<img width="1849" height="906" alt="image" src="https://github.com/user-attachments/assets/b236cddb-64ff-4dfb-8dac-a3c214d7837c" />
+<img width="800" height="416" alt="image" src="https://github.com/user-attachments/assets/b236cddb-64ff-4dfb-8dac-a3c214d7837c" />
 
-<img width="1849" height="906" alt="image" src="https://github.com/user-attachments/assets/1010410d-d5b7-4d31-b068-3297a87675e5" />
+<img width="800" height="416" alt="image" src="https://github.com/user-attachments/assets/1010410d-d5b7-4d31-b068-3297a87675e5" />
