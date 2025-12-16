@@ -10,10 +10,10 @@ Este documento detalha as atividades realizadas na Sprint 3, cujo foco principal
 ## Papéis no Scrum
 
 ### Scrum Master
-Responsável: João Magno
+Responsável: Guilherme Fornari
 
 ### Product Owner
-Responsável: Guilherme Fornari
+Responsável: João Magno
 
 ## Metodologia e Impacto da Sprint 2
 
