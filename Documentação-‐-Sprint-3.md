@@ -23,6 +23,17 @@ A adesão rigorosa ao **TDD (Test Driven Development)** e ao ciclo **Red-Green-R
 
 Além disso, a aplicação prévia do princípio **DRY (Don't Repeat Yourself)** facilitou a localização de "code smells". Como a lógica já estava razoavelmente centralizada, a refatoração focou mais na redução da complexidade ciclomática e na melhoria da legibilidade do que na correção de duplicações estruturais graves.
 
+
+---
+
+## Estado Final do Kanban na Sprint 3
+
+<img width="733" height="936" alt="image" src="https://github.com/user-attachments/assets/cd1ec842-fdd0-41bf-95d9-b73588c536cd" />
+
+[Link público para o kanban](https://github.com/users/fornari03/projects/1)
+
+O grupo implementou todas as features obrigatórias e mais uma bônus (`redefinir senha`).
+
 ---
 
 # 1. Refatoração e Qualidade de Código (ABC Score)
@@ -42,6 +53,8 @@ Optamos deliberadamente por **não aplicar a restrição rigorosa de ABC Score <
 A natureza de um teste automatizado é ser descritivo e linear. Um teste deve contar uma história clara: *Setup (Contexto) -> Action (Ação) -> Assertion (Verificação)*.
 Tentar reduzir artificialmente o ABC Score em arquivos de teste frequentemente leva a uma abstração excessiva (ex: criar dezenas de `let` ou métodos auxiliares obscuros apenas para diminuir o tamanho do bloco `it`). Isso prejudica a "Cognitive Load" de quem lê o teste, obrigando o desenvolvedor a saltar entre várias definições para entender o que está sendo testado.
 Portanto, priorizamos a **clareza e a completude do cenário de teste** em detrimento de métricas sintéticas de complexidade nessa camada específica.
+
+# TABELA COM COMPARAÇÕES DOS REFACS
 
 ---
 
@@ -172,12 +185,3 @@ rdoc app
 
 Inspeção Visual:
 Abra qualquer arquivo em spec/models/ ou features/support/ para validar a clareza e padronização dos comentários adicionados.
-
-
----
-
-## Estado Final do Kanban na Sprint 3
-
-[IMAGEM DO KANBAN FINAL DA SPRINT 3 AQUI]
-
-[[Link público para o kanban](https://github.com/users/fornari03/projects/1)](https://github.com/users/fornari03/projects/1)
