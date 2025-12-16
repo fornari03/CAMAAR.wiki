@@ -221,11 +221,28 @@ Abra qualquer arquivo em spec/models/ ou features/support/ para validar a clarez
 
 ---
 
-# 4. Aplicação
+# 4. Detalhes da Aplicação
 
-- admin
-- logout
-- email simulado
-- readme
+- Logout
 
-### Snapshots
+Foi implementado um logout simples para facilitar o teste manual ao trocar de um usuário admin para um usuário comum. Basta clicar no ícone do usuário no canto superior direito da tela, que aparece a opção de deslogar:
+
+<img width="332" height="201" alt="image" src="https://github.com/user-attachments/assets/422c49b0-17a9-4998-a733-f368f9efc203" />
+
+- Email simulado
+
+O email na aplicação é simulado, de forma que abre uma aba no navegador com o conteúdo HTML do email:
+
+<img width="802" height="358" alt="image" src="https://github.com/user-attachments/assets/3c5cbd3d-a363-4fa3-bb17-ea206a5b4353" />
+
+- Mais detalhes de como rodar a aplicação e testar seu funcionamento, ver o README na root do projeto.
+
+### Algumas Snapshots
+
+<img width="1849" height="906" alt="image" src="https://github.com/user-attachments/assets/f5034552-907e-4197-8f7f-3185433df5cb" />
+
+<img width="1849" height="906" alt="image" src="https://github.com/user-attachments/assets/7f9f1278-2428-4175-98e2-11d2912c2c66" />
+
+<img width="1849" height="906" alt="image" src="https://github.com/user-attachments/assets/b236cddb-64ff-4dfb-8dac-a3c214d7837c" />
+
+<img width="1849" height="906" alt="image" src="https://github.com/user-attachments/assets/1010410d-d5b7-4d31-b068-3297a87675e5" />
