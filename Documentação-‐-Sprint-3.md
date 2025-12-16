@@ -34,6 +34,27 @@ O grupo implementou todas as features obrigatórias e mais uma bônus (`redefini
 
 ---
 
+# Tabela Resumitiva da Refatoração em Relação à Sprint 2
+
+Métrica | Sprint-2 | sprint-3 | Variação / Ganho
+-- | -- | -- | --
+Cobertura de Código (SimpleCov) | 84.18% | 100% | +16% (Maior segurança)
+Quantidade de Testes (Rspec) | 75 | 140 | +65 testes
+ABC Score Médio (Flog) | 13.4 | 9.5 | -29% (Código mais simples)
+Pior ABC Score em `app/` | 207.4 | 17.5 | Meta Atingida (<20)
+Total de Cenários Cucumber | 66/76 (Passing) | 76/76 (Passing) | +10 cenários (total possível)
+
+#### OBS: para os testes na `Sprint-2`, fizemos um `checkout` para a branch e fizemos dois `cherry-picks` de commits de configuração que adicionavam as gems necessárias para os testes:
+
+```bash
+# commit que configura a gem `SimpleCov`
+git cherry-pick 5ec5c7b5f00f85fc26ba2b07c97c0eecf0d4bb0f
+# commit que configura as gems `RubyCritic` e `Flog`
+git cherry-pick 652840e6e45a495c4f9bb591d9ee59ea4f19bfed
+```
+
+---
+
 # 1. Refatoração e Qualidade de Código (ABC Score)
 
 Um dos principais objetivos desta sprint foi reduzir a complexidade do código fonte, utilizando métricas estáticas de análise.
@@ -52,8 +73,6 @@ A natureza de um teste automatizado é ser descritivo e linear. Um teste deve co
 Tentar reduzir artificialmente o ABC Score em arquivos de teste frequentemente leva a uma abstração excessiva (ex: criar dezenas de `let` ou métodos auxiliares obscuros apenas para diminuir o tamanho do bloco `it`). Isso prejudica a "Cognitive Load" de quem lê o teste, obrigando o desenvolvedor a saltar entre várias definições para entender o que está sendo testado.
 Portanto, priorizamos a **clareza e a completude do cenário de teste** em detrimento de métricas sintéticas de complexidade nessa camada específica.
 
-# **TABELA COM COMPARAÇÕES DOS REFACS (métodos e rubycritic)**
-
 
 ### RubyCritic
 O relatório do RubyCritic demonstra a eficácia da nossa refatoração, com a maioria dos arquivos classificados com notas altas (A/B) e baixa complexidade (exceto arquivos de configuração ou specs, conforme justificado).
@@ -62,7 +81,7 @@ Abaixo, uma imagem do dashboard do RubyCritic para a pasta `app/`:
 
 <img width="1400" height="700" alt="image" src="https://github.com/user-attachments/assets/8f229597-f65b-40a7-871d-99176c281b9d" />
 
-# **COMPARAR COM SPRINT 2**
+# **TABELA COM COMPARAÇÕES DOS REFACS (métodos e rubycritic)**
 
 ---
 
@@ -77,7 +96,7 @@ Sabemos da restrição das orientaçẽos de não tocar mais nos `.feature`. No 
 - **Nome de Arquivo:** Atualização em `gerar_relatorio.feature` para validar o nome sanitizado do arquivo CSV gerado pelo sistema.
 
 
-### Request Specs vs. Controller Specs
+### Request Specs sobre Controller Specs
 Na camada de testes de unidade/integração do RSpec, priorizamos a escrita de **Request Specs** ao invés de Controller Specs.
 **Justificativa:** Segundo as diretrizes modernas da comunidade Rails (e da própria equipe do RSpec), Controller Specs são considerados obsoletos (soft deprecated). Request Specs testam a pilha completa da requisição (incluindo rotas e middlewares), oferecendo uma simulação mais fiel da interação real da API/Aplicação, garantindo maior confiança na integração entre as camadas.
 
@@ -86,15 +105,17 @@ Na camada de testes de unidade/integração do RSpec, priorizamos a escrita de *
 Abaixo apresentamos os relatórios finais de qualidade e cobertura gerados pelas ferramentas.
 
 #### A. Cucumber
-Todos os cenários descritos nas features implementadas estão passando, garantindo que o comportamento do sistema sob a ótica do usuário está preservado.
+Todos os cenários descritos nas features **implementadas** estão passando, garantindo que o comportamento do sistema sob a ótica do usuário está preservado.
 
 <img width="299" height="81" alt="image" src="https://github.com/user-attachments/assets/41e62dc6-1b7a-4995-9a36-9bab16743f17" />
-
 
 ```
 bundle exec cucumber features/form_template_creation.feature features/criar_template.feature features/painel_pendencias.feature features/editar_templates.feature features/edit_and_delete_templates.feature features/visualiza_templates.feature features/atualizar_dados_sigaa.feature features/importar_dados_sigaa.feature features/cadastrar_usuarios.feature features/responder_formulario.feature features/visualizar_result.feature features/definir_senha_usuario.feature features/redefinir_senha_usuario.feature features/autenticacao.feature features/criar_formulario.feature features/distribuicao_avaliacoes.feature features/visualizar_form.feature features/gerar_relatorio.feature
 ```
-# **COMPARAR COM SPRINT 2**
+
+Mesmo teste rodado na `Sprint-2`:
+
+<img width="628" height="72" alt="image" src="https://github.com/user-attachments/assets/e6e72f88-c1ab-40f0-b5c9-9cffd266ccc3" />
 
 
 #### B. RSpec
@@ -104,23 +125,28 @@ Abaixo, vemos que todos os 140 testes implementados passaram com sucesso.
 
 <img width="453" height="175" alt="image" src="https://github.com/user-attachments/assets/6dd1de86-ae54-42e8-80ce-d20ce40d589e" />
 
-# **COMPARAR COM SPRINT 2**
+O comando `rspec` rodando na `Sprint-2`:
+
+<img width="230" height="60" alt="image" src="https://github.com/user-attachments/assets/c6e0aec2-144e-40c2-802f-dfc7ea0d40cc" />
+
 
 #### C. SimpleCov
 Como podemos ver na imagem da sub-seção anterior de `RSpec`, alcançamos uma taxa perfeita de cobertura de código, assegurando que a totalidade das linhas lógicas da aplicação é exercitada pelos testes.
 
 <img width="1376" height="962" alt="image" src="https://github.com/user-attachments/assets/a950baf1-f477-4ebf-ad2c-d912bf893cea" />
 
-# **COMPARAR COM SPRINT 2**
+O resultado na `Sprint2`:
+
+<img width="1358" height="963" alt="image" src="https://github.com/user-attachments/assets/893deb01-2f0d-4b1a-b45b-9cbf28d375c5" />
+
 
 ---
 
 # 3. Documentação Técnica
 
-Paralelamente à refatoração, fizemos documentação do código fonte.
+Paralelamente à refatoração e testes, fizemos documentação do código fonte.
 - **Comentários Explicativos:** Adicionados em métodos complexos ou regras de negócio críticas, explicando o *porquê* da decisão lógica, e não apenas *o que* o código faz.
 - **Padronização:** Revisão dos nomes de métodos e variáveis para garantir que o código seja auto-documentável (Self-documenting code).
-- **Wiki:** Atualização desta Wiki para refletir o estado atual do projeto e as decisões de engenharia tomadas.
 
 ### Padrão Utilizado (RDoc)
 
@@ -136,43 +162,53 @@ Adoção rigorosa do formato RDoc:
 - Retorno: Tipo de dado retornado (para helpers).
 - Efeitos Colaterais: Alterações de estado ou IO.
 
+Abaixo, detalhamos a cobertura e as especificidades de cada diretório:
 
-A documentação foi dividida em duas grandes frentes:
+#### 1. Código de Produção (`app/`) - **100% de Cobertura**
+Todo o núcleo da aplicação — incluindo *Controllers*, *Models*, *Services* e *Mailers* — foi inteiramente documentado.
+- **Padrão:** Cada método e classe possui comentários RDoc descrevendo:
+    - **Propósito:** O que o método faz.
+    - **Parâmetros:** Tipos esperados e seus significados.
+    - **Retorno:** O tipo de dado devolvido e comportamento em casos de borda.
+    - **Exceções:** Erros que podem ser levantados.
 
-#### 1. Specs (`spec/`)
-Embora ferramentas de documentação estática (como o próprio RDoc) não processem blocos DSL do RSpec (como `describe`, `it`) como "códigos documentáveis" para fins de cálculo de cobertura, nós aplicamos manualmente o padrão de comentários RDoc em todos os arquivos onde houve implementação manual (excluindo os que tiveram geração automática de código por meio das ferramentas do rails e das gems).
-- **Objetivo:** Garantir que qualquer desenvolvedor que abra um arquivo de teste entenda imediatamente:
-    - O contexto do teste (`describe "GET #index"`).
-    - O cenário específico (`it "retorna sucesso"`).
-    - As pré-condições necessárias (`let`, `before`).
+#### 2. Cucumber Support (`features/`) - **97% de Cobertura**
+Na camada de testes de aceitação, documentamos tecnicamente os arquivos de suporte e definições de passos (*step definitions* e *helpers*).
+- **Justificativa dos 3% não cobertos:** A cobertura não é 100% apenas devido a dois arquivos de configuração gerados automaticamente pelo framework e que não contêm lógica de negócio ou suporte implementada por nós: `features/support/env.rb` e `features/support/rspec_mocks.rb`.
+- **Qualidade:** Todos os *helpers* criados para reduzir a complexidade dos steps foram documentados com o mesmo rigor do código de produção (descrição, args, retornos e efeitos colaterais no banco/sessão).
 
-#### 2. Cucumber Features (`features/`)
-Aqui a documentação é dupla:
-- **Cenários (.feature):** Documentados na própria sintaxe Gherkin, servindo como documentação viva de requisitos.
-- **Camada de Suporte (Ruby):** Documentamos tecnicamente os arquivos em `features/support/` e `features/step_definitions/`.
-    - **Helpers:** Cada método auxiliar recebeu comentários detalhando:
-        - **Descrição:** O propósito do helper.
-        - **Args:** Tipos e significados dos parâmetros.
-        - **Retorno:** O que é devolvido.
-        - **Efeitos Colaterais:** Se altera banco de dados, sessão ou UI.
-    - **Cobertura:** A cobertura de documentação verificável em `features/` ultrapassa **97%**, garantindo que a infraestrutura de testes seja tão bem compreendida quanto o código de produção.
+#### 3. Specs (`spec/`) - **0% (Técnico) / Documentado (Manual)**
+Aqui existe uma distinção importante entre a métrica da ferramenta e a realidade do código.
+- **Métrica (0%):** Ferramentas de análise estática de RDoc não reconhecem blocos da DSL do RSpec (como `describe`, `context`, `it`, `let`) como entidades "documentáveis" (classes ou métodos tradicionais). Por isso, o relatório automático aponta 0%.
+- **Realidade:** Aplicamos manualmente o padrão de documentação em todos os arquivos de teste onde houve implementação. Qualquer desenvolvedor que abrir um arquivo em `spec/` encontrará comentários explicativos sobre o contexto do teste, as pré-condições (`before`/`let`) e o objetivo de cada cenário, garantindo a legibilidade e manutenção futura, mesmo que a ferramenta não contabilize isso estatisticamente.
 
 
-Verificar a geração de documentação (RDoc):
-Gere a documentação localmente para visualizar o resultado e verificar a cobertura (especialmente em features/).
+#### Para verificar a geração de documentação (RDoc):
+Gere a documentação localmente para visualizar o resultado e verificar a cobertura.
 
 
 ```
+# Para verificar cobertura de app (100% esperado)
+rdoc app
+
 # Para verificar cobertura de features (esperado ~97%+)
 rdoc features
 
 # Para verificar cobertura de specs (esperado 0% pois são scripts, mas os comentários estão lá para leitura humana)
 rdoc spec
-
-# Para verificar cobertura de app (100% esperado)
-rdoc app
 ```
 
 
 Inspeção Visual:
 Abra qualquer arquivo em spec/models/ ou features/support/ para validar a clareza e padronização dos comentários adicionados.
+
+---
+
+# 4. Aplicação
+
+- admin
+- logout
+- email simulado
+- readme
+
+### Snapshots
