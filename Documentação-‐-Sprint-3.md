@@ -19,9 +19,7 @@ Responsável: Guilherme Fornari
 
 O sucesso e a fluidez desta Sprint 3 foram diretamente impulsionados pelas decisões arquiteturais e metodológicas adotadas na Sprint 2.
 
-A adesão rigorosa ao **TDD (Test Driven Development)** e ao ciclo **Red-Green-Refactor** durante o desenvolvimento das features garantiu que, ao iniciarmos a refatoração pesada nesta sprint, tivéssemos uma rede de segurança confiável. Pudemos alterar a estrutura interna do código com a certeza de que as regras de negócio permaneceriam intactas.
-
-Além disso, a aplicação prévia do princípio **DRY (Don't Repeat Yourself)** facilitou a localização de "code smells". Como a lógica já estava razoavelmente centralizada, a refatoração focou mais na redução da complexidade ciclomática e na melhoria da legibilidade do que na correção de duplicações estruturais graves.
+A adesão rigorosa ao **TDD (Test Driven Development)** e ao ciclo **Red-Green-Refactor** durante o desenvolvimento das features garantiu que, ao iniciarmos a refatoração pesada nesta sprint, tivéssemos uma rede de segurança confiável. Pudemos alterar a estrutura interna do código com a certeza de que as regras de negócio permaneceriam intactas. Além disso, a aplicação prévia do princípio **DRY** facilitou a localização de "code smells". Como a lógica já estava razoavelmente centralizada, a refatoração focou mais na melhoria da legibilidade do que na correção de duplicações estruturais graves.
 
 
 ---
